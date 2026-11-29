@@ -314,7 +314,7 @@ Documentation, Demonstration and
 Professional Portfolio Finalization
 ```
 
-Phases 1–11 are complete. The proposed next stages are Phases 12–16, which take the project from application requirements and interface design through implementation, end-to-end testing, deployment, and professional portfolio finalization. These are forward-looking planning phases, not completed capabilities; their scope and acceptance criteria will be confirmed at each phase gate.
+Phases 1–11 are complete. The proposed next stages are Phases 12–16, which take the project from application requirements and interface design through implementation, end-to-end testing, deployment, and professional portfolio finalization. These are forward-looking planning phases, not completed capabilities; their scope and acceptance criteria will be confirmed at each phase gate. Phase 12 is now in progress: Session 1 requirements are approved and documented, while Sessions 2 onward remain to be completed. Phases 13–16 have not started.
 
 ---
 
@@ -1685,6 +1685,10 @@ Planned work:
 **Phase 12 deliverables:** documented user requirements, user journey, interface sketch or wireframe, selected technology decisions with rationale, and a scoped implementation plan.
 
 **Acceptance gate:** The first-release requirements and architecture are clear enough to implement without duplicating or changing the analytical engine.
+
+**Session 1 completed — Application Requirements Specification:** The primary audience is county GIS and disaster-risk analysts. The approved first-release scope is one complete assessment view, map selection or WGS 84 latitude/longitude entry, one location assessed at a time with repeat selection, the existing classified susceptibility map and thresholds, verified interpreter-based explanations, and local Windows development/testing before deployment in Phase 15. The formal requirements, user journey, functional and non-functional requirements, error handling, acceptance criteria, and scientific guardrails are recorded in [Phase 12 Application Requirements](Docs/phase12_application_requirements.md).
+
+**Phase 12 status:** Session 1 is complete. Phase 12 remains in progress. Session 2 will define the application screen layout and UX wireframe. Application implementation has not started.
 
 ### Phase 13 — User-Facing Spatial Decision-Support Application
 
