@@ -314,7 +314,7 @@ Documentation, Demonstration and
 Professional Portfolio Finalization
 ```
 
-Phases 1–11 are complete. The proposed next stages are Phases 12–16, which take the project from application requirements and interface design through implementation, end-to-end testing, deployment, and professional portfolio finalization. These are forward-looking planning phases, not completed capabilities; their scope and acceptance criteria will be confirmed at each phase gate. Phase 12 is now in progress: Session 1 requirements are approved and documented, while Sessions 2 onward remain to be completed. Phases 13–16 have not started.
+Phases 1–11 are complete. The proposed next stages are Phases 12–16, which take the project from application requirements and interface design through implementation, end-to-end testing, deployment, and professional portfolio finalization. These are forward-looking planning phases, not completed capabilities; their scope and acceptance criteria will be confirmed at each phase gate. Phase 12 is now in progress: Sessions 1–2 are complete and documented. Session 1 established the approved application requirements; Session 2 approved the initial screen layout and UX wireframe. Sessions 3 onward remain to be completed. Phases 13–16 have not started.
 
 ---
 
@@ -1688,7 +1688,9 @@ Planned work:
 
 **Session 1 completed — Application Requirements Specification:** The primary audience is county GIS and disaster-risk analysts. The approved first-release scope is one complete assessment view, map selection or WGS 84 latitude/longitude entry, one location assessed at a time with repeat selection, the existing classified susceptibility map and thresholds, verified interpreter-based explanations, and local Windows development/testing before deployment in Phase 15. The formal requirements, user journey, functional and non-functional requirements, error handling, acceptance criteria, and scientific guardrails are recorded in [Phase 12 Application Requirements](Docs/phase12_application_requirements.md).
 
-**Phase 12 status:** Session 1 is complete. Phase 12 remains in progress. Session 2 will define the application screen layout and UX wireframe. Application implementation has not started.
+**Session 2 completed — Application Screen Layout and UX Wireframe:** The approved design uses a two-column desktop-first layout with a 65% map and 35% assessment panel. It defines map and coordinate-based location selection, the four-part assessment presentation, the existing five-class map legend, scientific limitations, safe error handling, repeat-location behaviour, responsive layouts, future map-layout flexibility, initial screen state, navigation controls, and professional visual styling. The approved wireframe is documented in [Phase 12 UX Wireframe](Docs/phase12_ux_wireframe.md).
+
+**Phase 12 status:** Sessions 1–2 are complete. Phase 12 remains in progress. Session 3 will define detailed interaction and application behaviour. Application implementation has not started.
 
 ### Phase 13 — User-Facing Spatial Decision-Support Application
 
