@@ -314,7 +314,7 @@ Documentation, Demonstration and
 Professional Portfolio Finalization
 ```
 
-Phases 1–11 are complete. The proposed next stages are Phases 12–16, which take the project from application requirements and interface design through implementation, end-to-end testing, deployment, and professional portfolio finalization. These are forward-looking planning phases, not completed capabilities; their scope and acceptance criteria will be confirmed at each phase gate. Phase 12 is now in progress: Sessions 1–3 are complete and documented. Session 1 established the application requirements; Session 2 approved the initial screen layout and UX wireframe; Session 3 defined the detailed interaction and application behaviour, including location selection, ordered validation, assessment states, error handling, retry, and reset behaviour. Sessions 4 onward remain to be completed. Phases 13–16 have not started.
+Phases 1–11 are complete. The proposed next stages are Phases 12–16, which take the project from application requirements and interface design through implementation, end-to-end testing, deployment, and professional portfolio finalization. These are forward-looking planning phases, not completed capabilities; their scope and acceptance criteria will be confirmed at each phase gate. Phase 12 is now in progress: Sessions 1–4 are complete and documented. Session 1 established the application requirements; Session 2 approved the initial screen layout and UX wireframe; Session 3 defined detailed interaction and application behaviour; Session 4 approved the technical architecture and feasibility decisions. Sessions 5 onward remain to be completed. Phases 13–16 have not started.
 
 ---
 
@@ -1692,7 +1692,9 @@ Planned work:
 
 **Session 3 completed — Detailed Interaction and Application Behaviour Specification:** Twenty interaction decisions were approved and documented. The specification defines confirmation-based map and coordinate selection, WGS 84 to EPSG:32737 transformation, ordered boundary/raster/NoData validation, status messages, processing controls, verified success, failure and retry behaviour, new-location selection, clearing an assessment, coordinate presentation, and first-release interaction guardrails. The approved specification is documented in [Phase 12 Interaction Specification](Docs/phase12_interaction_specification.md).
 
-**Phase 12 status:** Sessions 1–3 are complete and documented. Phase 12 remains in progress; subsequent requirements and design work must be completed before application implementation begins. Application implementation has not started.
+**Session 4 completed — Technical Architecture and Feasibility:** Nine architecture decisions were approved. The specification defines the modular Streamlit/Folium application, five application modules, reusable read-only geospatial resources, Streamlit Session State, display-only raster reprojection/resampling, coordinate-to-production-grid handling, three-level error handling, reuse of the existing interpreter with a verification gate, and four testing areas with six analytical-protection rules. The approved architecture is documented in [Phase 12 Technical Architecture](Docs/phase12_technical_architecture.md).
+
+**Phase 12 status:** Sessions 1–4 are complete and documented. Phase 12 remains in progress; subsequent requirements and design work must be completed before application implementation begins. Application implementation has not started.
 
 ### Phase 13 — User-Facing Spatial Decision-Support Application
 
