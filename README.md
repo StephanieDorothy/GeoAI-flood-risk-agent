@@ -314,7 +314,7 @@ Documentation, Demonstration and
 Professional Portfolio Finalization
 ```
 
-Phases 1–11 are complete. The proposed next stages are Phases 12–16, which take the project from application requirements and interface design through implementation, end-to-end testing, deployment, and professional portfolio finalization. These are forward-looking planning phases, not completed capabilities; their scope and acceptance criteria will be confirmed at each phase gate. Phase 12 is now in progress: Sessions 1–4 are complete and documented. Session 1 established the application requirements; Session 2 approved the initial screen layout and UX wireframe; Session 3 defined detailed interaction and application behaviour; Session 4 approved the technical architecture and feasibility decisions. Sessions 5 onward remain to be completed. Phases 13–16 have not started.
+Phases 1–11 are complete. The proposed next stages are Phases 12–16, which take the project from application requirements and interface design through implementation, end-to-end testing, deployment, and professional portfolio finalization. These are forward-looking planning phases, not completed capabilities; their scope and acceptance criteria will be confirmed at each phase gate. Phase 12 is now in progress: Sessions 1–5 are complete and documented. Session 1 established the application requirements; Session 2 approved the initial screen layout and UX wireframe; Session 3 defined detailed interaction and application behaviour; Session 4 approved the technical architecture and feasibility decisions; Session 5 verified the production data inventory and existing interpreter integration interface. Phases 13–16 have not started.
 
 ---
 
@@ -1694,7 +1694,9 @@ Planned work:
 
 **Session 4 completed — Technical Architecture and Feasibility:** Nine architecture decisions were approved. The specification defines the modular Streamlit/Folium application, five application modules, reusable read-only geospatial resources, Streamlit Session State, display-only raster reprojection/resampling, coordinate-to-production-grid handling, three-level error handling, reuse of the existing interpreter with a verification gate, and four testing areas with six analytical-protection rules. The approved architecture is documented in [Phase 12 Technical Architecture](Docs/phase12_technical_architecture.md).
 
-**Phase 12 status:** Sessions 1–4 are complete and documented. Phase 12 remains in progress; subsequent requirements and design work must be completed before application implementation begins. Application implementation has not started.
+**Session 5 completed — Production Data and Interpreter Integration Inventory:** The five authoritative factor rasters, continuous susceptibility raster, and Nairobi boundary were confirmed at their configured paths. The existing `load_model_inputs()` and `run_interpreter_workflow(model_inputs, row, column)` interfaces were inspected and confirmed as the intended read-only integration path. The `src/app` directory is currently empty, and Streamlit, Folium, and Streamlit-Folium are not installed. These are Phase 13 implementation prerequisites. The inventory is documented in [Phase 12 Data and Interpreter Inventory](Docs/phase12_data_and_interpreter_inventory.md).
+
+**Phase 12 status:** Sessions 1–5 are complete and documented. Requirements, UX, interaction behaviour, technical architecture, and production data/interpreter integration inventory are established. Phase 12 remains in progress only if further requirements or design work are identified; application implementation has not started and remains Phase 13 work.
 
 ### Phase 13 — User-Facing Spatial Decision-Support Application
 
@@ -1903,7 +1905,9 @@ Phase 11  Production Raster Integration      COMPLETED - SESSIONS 1-7 ACCEPTED
 
 CURRENT STATUS:
 Phases 1–11 are complete.
+Phase 12 Sessions 1–5 are complete; the application has not yet been implemented.
 Phase 11 acceptance is documented in Docs/phase11_production_raster_integration.md.
+Phase 12 Session 5 inventory is documented in Docs/phase12_data_and_interpreter_inventory.md.
 
 PHASE 10 STATUS:
 Deterministic interpretation, regression testing, and technical
