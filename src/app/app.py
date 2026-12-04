@@ -1,0 +1,1 @@
+"""Streamlit application entry point for the GeoAI flood assessment interface."""

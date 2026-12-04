@@ -1,0 +1,1 @@
+"""Coordinate handling and spatial location validation services."""
