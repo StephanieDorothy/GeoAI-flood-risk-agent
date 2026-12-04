@@ -314,7 +314,7 @@ Documentation, Demonstration and
 Professional Portfolio Finalization
 ```
 
-Phases 1–11 are complete. The proposed next stages are Phases 12–16, which take the project from application requirements and interface design through implementation, end-to-end testing, deployment, and professional portfolio finalization. These are forward-looking planning phases, not completed capabilities; their scope and acceptance criteria will be confirmed at each phase gate. Phase 12 is now in progress: Sessions 1–5 are complete and documented. Session 1 established the application requirements; Session 2 approved the initial screen layout and UX wireframe; Session 3 defined detailed interaction and application behaviour; Session 4 approved the technical architecture and feasibility decisions; Session 5 verified the production data inventory and existing interpreter integration interface. Phases 13–16 have not started.
+Phases 1–11 are complete. The proposed next stages are Phases 12–16, which take the project from application requirements and interface design through implementation, end-to-end testing, deployment, and professional portfolio finalization. These are forward-looking planning phases, not completed capabilities; their scope and acceptance criteria will be confirmed at each phase gate. Phase 12 is now in progress: Sessions 1–5 are complete and documented. Session 1 established the application requirements; Session 2 approved the initial screen layout and UX wireframe; Session 3 defined detailed interaction and application behaviour; Session 4 approved the technical architecture and feasibility decisions; Session 5 verified the production data inventory and existing interpreter integration interface. Phase 13 is in progress; Session 1 is complete. Phases 14–16 have not started.
 
 ---
 
@@ -1699,6 +1699,9 @@ Planned work:
 **Phase 12 status:** Sessions 1–5 are complete and documented. Requirements, UX, interaction behaviour, technical architecture, and production data/interpreter integration inventory are established. Phase 12 remains in progress only if further requirements or design work are identified; application implementation has not started and remains Phase 13 work.
 
 ### Phase 13 — User-Facing Spatial Decision-Support Application
+
+**Session 1 completed — Development Environment and Application Foundation:** Installed and verified Streamlit 1.68.0, Folium 0.20.0, and Streamlit-Folium 0.28.1 in the existing project virtual environment; added the direct dependencies to `requirements.txt`; and created the initial six-module package under `src/app/`. The six core geospatial package versions remained unchanged, all application modules compiled, dependency health passed, and the existing interpreter was not modified. The session record is documented in [Phase 13 Session 1 — Environment and Application Foundation](Docs/phase13_session1_environment_and_application_foundation.md).
+
 
 **Purpose:** Build the first working application on top of the completed geospatial engine.
 
