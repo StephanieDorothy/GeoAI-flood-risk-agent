@@ -1,16 +1,61 @@
+﻿
 
+from pathlib import Path
+import sys
 
 import streamlit as st
+from streamlit_folium import st_folium
+
+
+# Establish the project root before importing project modules.
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.app.map_view import (
+    CLASS_LEGEND,
+    build_susceptibility_map,
+)
+
 
 st.set_page_config(
     page_title="GeoAI Flood Risk Decision Agent",
-    page_icon="🌍",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
 
+
+def render_map_legend():
+    """Display the five existing susceptibility classes."""
+
+    legend_columns = st.columns(5)
+
+    for column, (class_value, class_name, color) in zip(
+        legend_columns,
+        CLASS_LEGEND,
+    ):
+        with column:
+            st.markdown(
+                f"""
+                <div style="display:flex; align-items:center;
+                            gap:7px; margin-bottom:8px;">
+                    <span style="display:inline-block;
+                                 width:16px; height:16px;
+                                 background:{color};
+                                 border:1px solid #777;
+                                 border-radius:3px;"></span>
+                    <span style="font-size:13px;">
+                        <strong>{class_name}</strong>
+                    </span>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+
 def main():
-    """Render the initial application interface."""
+    """Render the flood susceptibility decision-support interface."""
 
     st.title("GeoAI Flood Risk Decision Agent")
 
@@ -34,30 +79,33 @@ def main():
     with map_column:
         st.subheader("Flood Susceptibility Map")
 
-        st.info(
-            "The classified flood susceptibility map will appear here "
-            "in the next development session."
-        )
+        try:
+            susceptibility_map = build_susceptibility_map()
 
-        with st.container(border=True):
-            st.markdown("**Map workspace**")
-            st.markdown(
-                """
-                The map will display Nairobi County's existing
-                classified flood susceptibility results.
-
-                Future interaction will allow users to select a
-                location for assessment.
-                """
+            st_folium(
+                susceptibility_map,
+                height=620,
+                use_container_width=True,
+                returned_objects=[],
+                key="nairobi_susceptibility_map",
             )
 
-            st.caption("Map integration: not yet implemented")
+            st.markdown("**Susceptibility classification**")
+            render_map_legend()
 
-        st.markdown("**Susceptibility classification**")
-        st.caption(
-            "The existing five-class classification and thresholds "
-            "will be retained."
-        )
+            st.caption(
+                "Transparent areas represent NoData cells. "
+                "They are excluded from susceptibility interpretation."
+            )
+
+        except Exception as exc:
+            st.error(
+                "The flood susceptibility map could not be loaded. "
+                "Please check the production map data and configuration."
+            )
+
+            with st.expander("Technical error details"):
+                st.code(f"{type(exc).__name__}: {exc}")
 
     with assessment_column:
         st.subheader("Location Assessment")
@@ -65,7 +113,7 @@ def main():
         st.info(
             "Select a location on the map or enter WGS 84 coordinates "
             "to begin an assessment. These interactions will be "
-            "implemented in a later session."
+            "implemented in a subsequent development session."
         )
 
         with st.container(border=True):
@@ -118,6 +166,7 @@ def main():
         "GeoAI Flood Risk Decision Agent | Nairobi County, Kenya | "
         "Development version"
     )
+
 
 if __name__ == "__main__":
     main()
