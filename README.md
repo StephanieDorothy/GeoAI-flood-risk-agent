@@ -314,7 +314,7 @@ Documentation, Demonstration and
 Professional Portfolio Finalization
 ```
 
-Phases 1–11 are complete. The proposed next stages are Phases 12–16, which take the project from application requirements and interface design through implementation, end-to-end testing, deployment, and professional portfolio finalization. These are forward-looking planning phases, not completed capabilities; their scope and acceptance criteria will be confirmed at each phase gate. Phase 12 is now in progress: Sessions 1–5 are complete and documented. Session 1 established the application requirements; Session 2 approved the initial screen layout and UX wireframe; Session 3 defined detailed interaction and application behaviour; Session 4 approved the technical architecture and feasibility decisions; Session 5 verified the production data inventory and existing interpreter integration interface. Phase 13 is in progress; Sessions 1–2 are complete. Phase 13 implementation continues. Phases 14–16 have not started.
+Phases 1–11 are complete. The proposed next stages are Phases 12–16, which take the project from application requirements and interface design through implementation, end-to-end testing, deployment, and professional portfolio finalization. These are forward-looking planning phases, not completed capabilities; their scope and acceptance criteria will be confirmed at each phase gate. Phase 12 is now in progress: Sessions 1–5 are complete and documented. Session 1 established the application requirements; Session 2 approved the initial screen layout and UX wireframe; Session 3 defined detailed interaction and application behaviour; Session 4 approved the technical architecture and feasibility decisions; Session 5 verified the production data inventory and existing interpreter integration interface. Phase 13 is in progress; Sessions 1–3 are complete. Phase 13 implementation continues. Phases 14–16 have not started.
 
 ---
 
@@ -1704,6 +1704,9 @@ Planned work:
 
 
 **Session 2 completed — Initial Streamlit Application Shell:** Built and launched the initial Streamlit interface in the existing project environment. The page renders the project title and purpose, the approved approximately 65% map / 35% assessment desktop layout, map and assessment placeholders, and the scientific disclaimer with model limitations. The local browser rendering was visually verified. This is a presentation shell only; production map integration, location selection, and interpreter-backed assessment remain future work. The session record is documented in [Phase 13 Session 2 — Initial Streamlit Application Shell](Docs/phase13_session2_initial_streamlit_application_shell.md).
+
+
+**Session 3 completed — Production Susceptibility Map Integration:** Inspected the continuous and classified production rasters and Nairobi boundary, then independently verified the classified raster's zero-valued NoData mask, five valid class values, matching valid-data mask, CRS, dimensions, and transform. Implemented a display-only WGS 84 classified raster layer with nearest-neighbour resampling, application-side class colours, transparent NoData cells, and the Nairobi boundary outline. Integrated the Folium map into the existing Streamlit layout and visually verified the running application. Compilation, dependency health, Git whitespace, and interpreter-protection checks passed. The production analytical rasters and interpreter were not changed. The session record is documented in [Phase 13 Session 3 — Production Susceptibility Map Integration](Docs/phase13_session3_production_susceptibility_map_integration.md).
 
 
 **Purpose:** Build the first working application on top of the completed geospatial engine.
