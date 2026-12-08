@@ -1,4 +1,4 @@
-
+﻿"""Map presentation and map interaction components."""
 
 from pathlib import Path
 
@@ -211,8 +211,8 @@ def _load_display_layers():
     }
 
 
-def build_susceptibility_map():
-    """Build the Folium map without modifying production data."""
+def build_susceptibility_map(selected_location=None):
+    """Build the Folium map and optionally display a selected marker."""
 
     layers = _load_display_layers()
 
@@ -242,6 +242,23 @@ def build_susceptibility_map():
             "fillOpacity": 0,
         },
     ).add_to(susceptibility_map)
+
+    if selected_location is not None:
+        latitude = selected_location["latitude"]
+        longitude = selected_location["longitude"]
+
+        folium.Marker(
+            location=[latitude, longitude],
+            tooltip="Selected location",
+            popup=(
+                f"Latitude: {latitude:.7f}<br>"
+                f"Longitude: {longitude:.7f}"
+            ),
+            icon=folium.Icon(
+                color="red",
+                icon="map-marker",
+            ),
+        ).add_to(susceptibility_map)
 
     folium.LayerControl(collapsed=True).add_to(
         susceptibility_map
