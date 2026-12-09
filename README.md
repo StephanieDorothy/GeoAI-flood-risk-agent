@@ -177,7 +177,7 @@ A projected coordinate system supports distance calculations, raster processing,
 
 # Project Status
 
-## Current project status: Phases 1–11 completed
+## Current project status: Phases 1–12 completed; Phase 13 in progress
 
 Phases 1–8 established the core geospatial processing and AHP-weighted MCDA modelling workflow.
 
@@ -314,7 +314,7 @@ Documentation, Demonstration and
 Professional Portfolio Finalization
 ```
 
-Phases 1–11 are complete. The proposed next stages are Phases 12–16, which take the project from application requirements and interface design through implementation, end-to-end testing, deployment, and professional portfolio finalization. These are forward-looking planning phases, not completed capabilities; their scope and acceptance criteria will be confirmed at each phase gate. Phase 12 is now in progress: Sessions 1–5 are complete and documented. Session 1 established the application requirements; Session 2 approved the initial screen layout and UX wireframe; Session 3 defined detailed interaction and application behaviour; Session 4 approved the technical architecture and feasibility decisions; Session 5 verified the production data inventory and existing interpreter integration interface. Phase 13 is in progress; Sessions 1–4 are complete. Phase 13 implementation continues. Phases 14–16 have not started.
+Phases 1–11 are complete. The proposed next stages are Phases 12–16, which take the project from application requirements and interface design through implementation, end-to-end testing, deployment, and professional portfolio finalization. These are forward-looking planning phases, not completed capabilities; their scope and acceptance criteria will be confirmed at each phase gate. Phase 12 is now in progress: Sessions 1–5 are complete and documented. Session 1 established the application requirements; Session 2 approved the initial screen layout and UX wireframe; Session 3 defined detailed interaction and application behaviour; Session 4 approved the technical architecture and feasibility decisions; Session 5 verified the production data inventory and existing interpreter integration interface. Phase 13 is in progress; Sessions 1–5 are complete and documented. Session 5 implemented spatial validation against the Nairobi boundary and original production raster, with 17 focused unit tests passing and a successful Streamlit browser check. Interpreter integration remains subsequent work. Phases 14–16 have not started.
 
 ---
 
@@ -1711,6 +1711,8 @@ Planned work:
 
 **Session 4 completed — Map and Manual Location Selection:** Implemented map-click capture through Streamlit-Folium and manual WGS 84 latitude/longitude entry using one shared pending-selection state. Both methods display the selected coordinates and marker, switching methods replaces the pending selection, and invalid numeric or out-of-range coordinates are rejected. Coordinate parser tests passed and the user reported all eight browser interaction checks passed. No assessment is triggered. Full boundary, production-raster coverage and NoData validation, coordinate-to-production-cell resolution, and interpreter integration remain future work. The session record is documented in [Phase 13 Session 4 — Location Selection](Docs/phase13_session4_location_selection.md).
 
+**Session 5 completed — Spatial Location Validation:** Implemented ordered WGS 84 parsing, EPSG:4326-to-EPSG:32737 transformation, Nairobi boundary coverage, original continuous production-raster extent, and valid-data/NoData checks. Analytical row and column indices are resolved from the original production raster transform, never from the display raster. The focused standard-library test suite passed all 17 tests, including outside-boundary, outside-raster, NoData, and boundary-edge cases. A representative real Nairobi location (-1.2864, 36.8172) passed against production data and resolved to row 453, column 566. The user visually verified the validation result in the running Streamlit application. Compilation, dependency, whitespace, and interpreter-protection checks passed; no assessment or score is generated in this session. The session record is documented in [Phase 13 Session 5 — Spatial Location Validation](Docs/phase13_session5_spatial_location_validation.md).
+
 
 **Purpose:** Build the first working application on top of the completed geospatial engine.
 
@@ -1917,7 +1919,8 @@ Phase 11  Production Raster Integration      COMPLETED - SESSIONS 1-7 ACCEPTED
 
 CURRENT STATUS:
 Phases 1–11 are complete.
-Phase 12 Sessions 1–5 are complete; the application has not yet been implemented.
+Phase 12 Sessions 1–5 are complete.
+Phase 13 Sessions 1–5 are complete; the local application now displays the production susceptibility map, supports map/manual location selection, and validates selected locations against the original production data. Interpreter integration is the next implementation step.
 Phase 11 acceptance is documented in Docs/phase11_production_raster_integration.md.
 Phase 12 Session 5 inventory is documented in Docs/phase12_data_and_interpreter_inventory.md.
 
