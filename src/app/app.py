@@ -13,7 +13,11 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.app.location_service import parse_wgs84_coordinates
+from src.app.location_service import (
+    LocationDataError,
+    parse_wgs84_coordinates,
+    validate_wgs84_location,
+)
 from src.app.map_view import (
     CLASS_LEGEND,
     build_susceptibility_map,
@@ -54,8 +58,6 @@ def save_selection(latitude, longitude, source):
     }
 
     st.session_state["selection_error"] = None
-
-    # Keep future assessment state safe from stale results.
     st.session_state["assessment_result"] = None
 
 
@@ -87,8 +89,82 @@ def render_map_legend():
             )
 
 
+def render_location_validation(selected_location):
+    """Validate and display the selected location's spatial status."""
+
+    st.markdown("**Selected WGS 84 coordinates**")
+    st.write(
+        f"Latitude: `{selected_location['latitude']:.7f}`"
+    )
+    st.write(
+        f"Longitude: `{selected_location['longitude']:.7f}`"
+    )
+
+    st.caption(
+        "Selection method: "
+        f"{selected_location['source'].replace('_', ' ').title()}"
+    )
+
+    try:
+        result = validate_wgs84_location(
+            selected_location["latitude"],
+            selected_location["longitude"],
+        )
+
+    except LocationDataError as exc:
+        st.error(
+            "Spatial validation could not be completed because "
+            "the authoritative boundary or production raster "
+            "could not be initialized. Assessment is blocked."
+        )
+
+        with st.expander("Technical initialization details"):
+            st.code(f"{type(exc).__name__}: {exc}")
+
+        return
+
+    if result["valid"]:
+        st.success("Spatial validation passed.")
+
+    else:
+        st.error(result["message"])
+
+    if (
+        result["easting"] is not None
+        and result["northing"] is not None
+    ):
+        st.markdown("**Projected coordinates (EPSG:32737)**")
+
+        st.write(f"Easting: `{result['easting']:.3f} m`")
+        st.write(f"Northing: `{result['northing']:.3f} m`")
+
+    if result["row"] is not None and result["column"] is not None:
+        if result["status"] == "outside_raster":
+            st.caption(
+                "Calculated raster index lies outside the original "
+                f"production grid: row {result['row']}, "
+                f"column {result['column']}."
+            )
+        else:
+            st.caption(
+                "Original production raster cell (zero-based): "
+                f"row {result['row']}, column {result['column']}."
+            )
+
+    if result["valid"]:
+        st.caption(
+            "The location passed boundary, raster coverage and "
+            "NoData checks. Interpreter-backed assessment will "
+            "be implemented in a subsequent session."
+        )
+    else:
+        st.caption(
+            "Assessment is blocked until a valid location is selected."
+        )
+
+
 def main():
-    """Render the map and shared location-selection interface."""
+    """Render the map and spatially validated location-selection interface."""
 
     initialize_session_state()
 
@@ -147,8 +223,8 @@ def main():
                 st.code(f"{type(exc).__name__}: {exc}")
 
     # Process only a genuinely new map-click event.
-    # This prevents a previously returned click from overwriting
-    # a newer selection made through manual coordinate entry.
+    # A previously returned click must not overwrite a newer
+    # selection made through manual coordinate entry.
     if isinstance(map_data, dict):
         clicked = map_data.get("last_clicked")
 
@@ -178,8 +254,6 @@ def main():
                         source="map",
                     )
 
-                    # Synchronize the manual fields with the map click.
-                    # These keys are updated before their widgets are created.
                     st.session_state["manual_latitude"] = (
                         f"{latitude:.7f}"
                     )
@@ -187,7 +261,6 @@ def main():
                         f"{longitude:.7f}"
                     )
 
-                    # Rebuild the map so the selected marker is visible.
                     st.rerun()
 
             except ValueError as exc:
@@ -200,7 +273,7 @@ def main():
 
         st.markdown("**Select a location on the map**")
         st.caption(
-            "Click anywhere on the map to capture its WGS 84 coordinates."
+            "Click on the map to capture its WGS 84 coordinates."
         )
 
         st.markdown("**Or enter WGS 84 coordinates manually**")
@@ -239,8 +312,6 @@ def main():
                 st.rerun()
 
             except ValueError as exc:
-                # Do not leave an older location appearing current
-                # after the user submits invalid replacement coordinates.
                 st.session_state["selected_location"] = None
                 st.session_state["assessment_result"] = None
                 st.session_state["selection_error"] = str(exc)
@@ -254,43 +325,27 @@ def main():
         if selected_location is None:
             st.info("No location selected.")
         else:
-            st.success("Location selected")
-
-            st.markdown("**Selected WGS 84 coordinates**")
-
-            st.write(
-                f"Latitude: "
-                f"`{selected_location['latitude']:.7f}`"
-            )
-
-            st.write(
-                f"Longitude: "
-                f"`{selected_location['longitude']:.7f}`"
-            )
-
-            st.caption(
-                "Selection method: "
-                f"{selected_location['source'].replace('_', ' ').title()}"
-            )
+            render_location_validation(selected_location)
 
         st.warning(
             """
-            **Selection status**
+            **Selection and assessment status**
 
-            Today's workflow checks that coordinates are numeric,
-            finite, and within valid WGS 84 ranges.
+            Locations are now checked against Nairobi County's
+            administrative boundary and the original continuous
+            susceptibility raster.
 
-            Nairobi boundary, production raster coverage, and NoData
-            validation will be implemented in the next session.
-            Location selection does not start an assessment.
+            A location with no valid production data cannot be
+            assessed. Passing spatial validation does not run
+            the analytical interpreter.
             """
         )
 
         with st.container(border=True):
             st.markdown("**Assessment results**")
             st.caption(
-                "Assessment is not yet available. The existing "
-                "interpreter will be connected in a later session."
+                "Interpreter-backed assessment is not yet available. "
+                "Only spatial validation is performed in this session."
             )
 
     st.divider()
