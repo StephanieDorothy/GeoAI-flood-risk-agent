@@ -1918,8 +1918,8 @@ Phase 11  Production Raster Integration      COMPLETED - SESSIONS 1-7 ACCEPTED
           and End-to-End Validation
 
 CURRENT STATUS:
-Phases 1–11 are complete.
-Phase 12 Sessions 1–5 are complete.
+Phases 1–12 are complete.
+Phase 13 is in progress; Sessions 1–5 are complete.
 Phase 13 Sessions 1–5 are complete; the local application now displays the production susceptibility map, supports map/manual location selection, and validates selected locations against the original production data. Interpreter integration is the next implementation step.
 Phase 11 acceptance is documented in Docs/phase11_production_raster_integration.md.
 Phase 12 Session 5 inventory is documented in Docs/phase12_data_and_interpreter_inventory.md.
@@ -1929,7 +1929,7 @@ Deterministic interpretation, regression testing, and technical
 documentation are complete.
 
 PHASE 11 ACCEPTANCE:
-Sessions 1–7 completed. The reusable workflow, production CLI, production multi-cell checks, and complete 121-test interpreter regression suite passed. No production analytical outputs or AHP weights were modified. A user-facing application remains future work.
+Sessions 1–7 completed. The reusable workflow, production CLI, production multi-cell checks, and complete 121-test interpreter regression suite passed. No production analytical outputs or AHP weights were modified. The user-facing Streamlit application is being implemented in Phase 13.
 ```
 
 **Scientific qualification:** The current MCDA scores are relative susceptibility indices, not calibrated flood probabilities. The evaluated UNOSAT comparison did not demonstrate the expected positive relationship between higher susceptibility scores and observed flooding. The temporal mismatch between the 2021 model inputs and the May 2024 reference data is also an important limitation. These findings remain part of the project's documented evidence and guide future development.
