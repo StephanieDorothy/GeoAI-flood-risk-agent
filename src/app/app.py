@@ -1,4 +1,5 @@
-﻿"""Streamlit application entry point for the GeoAI flood assessment interface."""
+﻿
+"""Streamlit application entry point for the GeoAI flood assessment interface."""
 
 from pathlib import Path
 import sys
@@ -13,6 +14,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+
+from src.app.assessment_service import assess_validated_location
 from src.app.location_service import (
     LocationDataError,
     parse_wgs84_coordinates,
@@ -22,6 +25,7 @@ from src.app.map_view import (
     CLASS_LEGEND,
     build_susceptibility_map,
 )
+from src.app.results_view import render_assessment_results
 
 
 st.set_page_config(
@@ -32,7 +36,7 @@ st.set_page_config(
 
 
 def initialize_session_state():
-    """Create the initial location-selection state."""
+    """Create the initial location-selection and assessment state."""
 
     defaults = {
         "selected_location": None,
@@ -58,6 +62,8 @@ def save_selection(latitude, longitude, source):
     }
 
     st.session_state["selection_error"] = None
+
+    # A new location must never retain an earlier assessment.
     st.session_state["assessment_result"] = None
 
 
@@ -90,12 +96,21 @@ def render_map_legend():
 
 
 def render_location_validation(selected_location):
-    """Validate and display the selected location's spatial status."""
+    """Validate and display the selected location's spatial status.
+
+    Returns
+    -------
+    dict or None
+        The spatial validation result, or None if validation
+        could not be completed.
+    """
 
     st.markdown("**Selected WGS 84 coordinates**")
+
     st.write(
         f"Latitude: `{selected_location['latitude']:.7f}`"
     )
+
     st.write(
         f"Longitude: `{selected_location['longitude']:.7f}`"
     )
@@ -121,11 +136,10 @@ def render_location_validation(selected_location):
         with st.expander("Technical initialization details"):
             st.code(f"{type(exc).__name__}: {exc}")
 
-        return
+        return None
 
     if result["valid"]:
         st.success("Spatial validation passed.")
-
     else:
         st.error(result["message"])
 
@@ -154,17 +168,91 @@ def render_location_validation(selected_location):
     if result["valid"]:
         st.caption(
             "The location passed boundary, raster coverage and "
-            "NoData checks. Interpreter-backed assessment will "
-            "be implemented in a subsequent session."
+            "NoData checks. You may now run the interpreter-backed "
+            "assessment using the Assess button below."
         )
     else:
         st.caption(
             "Assessment is blocked until a valid location is selected."
         )
 
+    return result
+
+
+def render_assessment_action(validation_result):
+    """Run the interpreter only after an explicit user action."""
+
+    can_assess = (
+        isinstance(validation_result, dict)
+        and validation_result.get("valid") is True
+        and validation_result.get("status") == "valid"
+    )
+
+    assess_clicked = st.button(
+        "Assess selected location",
+        use_container_width=True,
+        type="primary",
+        disabled=not can_assess,
+        help=(
+            "Run the existing interpreter for the validated "
+            "production raster cell."
+            if can_assess
+            else "Select a location that passes spatial validation first."
+        ),
+    )
+
+    if not assess_clicked:
+        return
+
+    # Recheck the validation result immediately before calling
+    # the assessment service.
+    if not can_assess:
+        st.error(
+            "Assessment blocked: spatial validation has not passed."
+        )
+        return
+
+    try:
+        with st.spinner(
+            "Running the existing flood-susceptibility interpreter..."
+        ):
+            workflow_result = assess_validated_location(
+                validation_result
+            )
+
+        st.session_state["assessment_result"] = workflow_result
+
+    except Exception as exc:
+        st.session_state["assessment_result"] = None
+
+        st.error(
+            "The assessment could not be completed. "
+            "No verified result is available."
+        )
+
+        with st.expander("Technical assessment details"):
+            st.code(f"{type(exc).__name__}: {exc}")
+
+
+def render_assessment_panel():
+    """Display the current assessment result or its pending state."""
+
+    with st.container(border=True):
+        st.markdown("**Assessment results**")
+
+        workflow_result = st.session_state["assessment_result"]
+
+        if workflow_result is None:
+            st.caption(
+                "No assessment has been run for the current location. "
+                "Select a valid location and use the Assess button."
+            )
+        else:
+            render_assessment_results(workflow_result)
+
 
 def main():
-    """Render the map and spatially validated location-selection interface."""
+    """Render the map and interpreter-backed assessment interface."""
 
     initialize_session_state()
 
@@ -257,6 +345,7 @@ def main():
                     st.session_state["manual_latitude"] = (
                         f"{latitude:.7f}"
                     )
+
                     st.session_state["manual_longitude"] = (
                         f"{longitude:.7f}"
                     )
@@ -272,6 +361,7 @@ def main():
         st.subheader("Location Assessment")
 
         st.markdown("**Select a location on the map**")
+
         st.caption(
             "Click on the map to capture its WGS 84 coordinates."
         )
@@ -322,31 +412,30 @@ def main():
         if st.session_state["selection_error"]:
             st.error(st.session_state["selection_error"])
 
+        validation_result = None
+
         if selected_location is None:
             st.info("No location selected.")
         else:
-            render_location_validation(selected_location)
+            validation_result = render_location_validation(
+                selected_location
+            )
 
-        st.warning(
-            """
-            **Selection and assessment status**
+        st.divider()
 
-            Locations are now checked against Nairobi County's
-            administrative boundary and the original continuous
-            susceptibility raster.
+        st.markdown("**Run assessment**")
 
-            A location with no valid production data cannot be
-            assessed. Passing spatial validation does not run
-            the analytical interpreter.
-            """
+        st.caption(
+            "Spatial validation and analytical assessment are separate "
+            "steps. The interpreter runs only when you explicitly "
+            "request an assessment."
         )
 
-        with st.container(border=True):
-            st.markdown("**Assessment results**")
-            st.caption(
-                "Interpreter-backed assessment is not yet available. "
-                "Only spatial validation is performed in this session."
-            )
+        render_assessment_action(validation_result)
+
+        st.divider()
+
+        render_assessment_panel()
 
     st.divider()
 
