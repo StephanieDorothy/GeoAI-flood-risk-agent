@@ -177,7 +177,7 @@ A projected coordinate system supports distance calculations, raster processing,
 
 # Project Status
 
-## Current project status: Phases 1–12 completed; Phase 13 in progress
+## Current project status: Phases 1–12 completed; Phase 13 in progress (Sessions 1–6 complete)
 
 Phases 1–8 established the core geospatial processing and AHP-weighted MCDA modelling workflow.
 
@@ -200,6 +200,7 @@ Phase 11 — Production Raster Integration and End-to-End Validation — is comp
 - Phase 9 — Spatial Diagnostics, Sensitivity, Uncertainty, External Validation, and Scientific Synthesis
 - Phase 10 — Deterministic GeoAI Interpretation, Integration Testing, and Documentation
 - Phase 11 — Production Raster Integration, Reusable Workflow, End-to-End Validation, and Documentation
+- Phase 12 — Application Requirements, UX Design, Technical Architecture, and Production Data/Interpreter Inventory
 
 ### Phase 9 analytical activities completed
 
@@ -234,6 +235,8 @@ Phase 11 — Production Raster Integration and End-to-End Validation — is comp
 | 9 | Spatial diagnostics, sensitivity, uncertainty, external validation, and synthesis | Completed |
 | 10 | Deterministic GeoAI interpretation, testing, and documentation | Completed |
 | 11 | Production raster integration and end-to-end validation | Completed — Sessions 1-7 accepted |
+| 12 | Application requirements, UX design, technical architecture, and production data/interpreter inventory | Completed — Sessions 1-5 accepted |
+| 13 | User-facing Streamlit decision-support application | In progress — Sessions 1-6 complete |
 
 **Important:** The current model is a relative susceptibility framework. The UNOSAT comparison did not demonstrate the expected positive relationship between higher susceptibility scores and observed flooding in the evaluated May 2024 reference sample. The model is not presented as a calibrated or validated, generalizable flood-prediction system.
 
@@ -292,13 +295,13 @@ Production Raster Integration and
 End-to-End Validation
         |
         v
-PHASE 12 (PROPOSED)
+PHASE 12 (COMPLETED)
 Application Requirements and UX Design
         |
         v
-PHASE 13 (PROPOSED)
+PHASE 13 (IN PROGRESS)
 User-Facing Decision-Support Application
-(Streamlit candidate + interactive mapping)
+(Streamlit + interactive mapping)
         |
         v
 PHASE 14 (PROPOSED)
@@ -314,7 +317,7 @@ Documentation, Demonstration and
 Professional Portfolio Finalization
 ```
 
-Phases 1–11 are complete. The proposed next stages are Phases 12–16, which take the project from application requirements and interface design through implementation, end-to-end testing, deployment, and professional portfolio finalization. These are forward-looking planning phases, not completed capabilities; their scope and acceptance criteria will be confirmed at each phase gate. Phase 12 is now in progress: Sessions 1–5 are complete and documented. Session 1 established the application requirements; Session 2 approved the initial screen layout and UX wireframe; Session 3 defined detailed interaction and application behaviour; Session 4 approved the technical architecture and feasibility decisions; Session 5 verified the production data inventory and existing interpreter integration interface. Phase 13 is in progress; Sessions 1–5 are complete and documented. Session 5 implemented spatial validation against the Nairobi boundary and original production raster, with 17 focused unit tests passing and a successful Streamlit browser check. Interpreter integration remains subsequent work. Phases 14–16 have not started.
+Phases 1–12 are complete. Phases 13–16 cover the user-facing application, end-to-end quality and usability, deployment and reproducible delivery, and professional portfolio finalization. Phase 12 is complete: Sessions 1–5 established the application requirements, approved the initial screen layout and UX wireframe, defined interaction behaviour, approved the technical architecture, and verified the production data and interpreter interface. Phase 13 is in progress; Sessions 1–6 are complete and documented. Sessions 1–5 established the Streamlit application foundation, integrated the production susceptibility map, implemented location selection, and validated selected locations against the Nairobi boundary and original production raster. Session 6 connected validated production cells to the existing interpreter, displayed score-verified assessment results and factor explanations, and passed two user-confirmed browser interaction tests: rejecting an outside-Nairobi location and clearing an earlier assessment after a new location is selected. Application integration and broader quality testing continue in Phase 13. Phases 14–16 have not started.
 
 ---
 
