@@ -45,6 +45,7 @@ def initialize_session_state():
         "manual_latitude": "",
         "manual_longitude": "",
         "assessment_result": None,
+        "assessment_error": None,
     }
 
     for key, value in defaults.items():
@@ -63,8 +64,9 @@ def save_selection(latitude, longitude, source):
 
     st.session_state["selection_error"] = None
 
-    # A new location must never retain an earlier assessment.
+    # A new location must never retain an earlier assessment or error.
     st.session_state["assessment_result"] = None
+    st.session_state["assessment_error"] = None
 
 
 def render_map_legend():
@@ -180,7 +182,7 @@ def render_location_validation(selected_location):
 
 
 def render_assessment_action(validation_result):
-    """Run the interpreter only after an explicit user action."""
+    """Run or retry the interpreter after successful spatial validation."""
 
     can_assess = (
         isinstance(validation_result, dict)
@@ -188,8 +190,16 @@ def render_assessment_action(validation_result):
         and validation_result.get("status") == "valid"
     )
 
+    previous_error = st.session_state["assessment_error"]
+
+    button_label = (
+        "Retry assessment"
+        if previous_error is not None
+        else "Assess selected location"
+    )
+
     assess_clicked = st.button(
-        "Assess selected location",
+        button_label,
         use_container_width=True,
         type="primary",
         disabled=not can_assess,
@@ -212,6 +222,10 @@ def render_assessment_action(validation_result):
         )
         return
 
+    # Do not leave an older result visible while a new attempt runs.
+    st.session_state["assessment_result"] = None
+    st.session_state["assessment_error"] = None
+
     try:
         with st.spinner(
             "Running the existing flood-susceptibility interpreter..."
@@ -225,28 +239,60 @@ def render_assessment_action(validation_result):
     except Exception as exc:
         st.session_state["assessment_result"] = None
 
-        st.error(
-            "The assessment could not be completed. "
-            "No verified result is available."
+        # Retain the error so the interface can offer a retry.
+        st.session_state["assessment_error"] = (
+            f"{type(exc).__name__}: {exc}"
         )
-
-        with st.expander("Technical assessment details"):
-            st.code(f"{type(exc).__name__}: {exc}")
 
 
 def render_assessment_panel():
-    """Display the current assessment result or its pending state."""
+    """Display, clear or report the current assessment state."""
 
     with st.container(border=True):
         st.markdown("**Assessment results**")
 
         workflow_result = st.session_state["assessment_result"]
+        assessment_error = st.session_state["assessment_error"]
 
-        if workflow_result is None:
+        # Clearing removes the result or error, but deliberately
+        # preserves the currently selected and validated location.
+        if workflow_result is not None or assessment_error is not None:
+            clear_clicked = st.button(
+                "Clear assessment",
+                key="clear_assessment_button",
+                use_container_width=True,
+                help=(
+                    "Clear the current assessment or error while "
+                    "keeping the selected location."
+                ),
+            )
+
+            if clear_clicked:
+                st.session_state["assessment_result"] = None
+                st.session_state["assessment_error"] = None
+                st.rerun()
+                return
+
+        if assessment_error is not None:
+            st.error(
+                "The assessment could not be completed. "
+                "No verified result is available."
+            )
+
+            with st.expander("Technical assessment details"):
+                st.code(assessment_error)
+
+            st.info(
+                "Your selected location has been retained. "
+                "You can use Retry assessment above to try again."
+            )
+
+        elif workflow_result is None:
             st.caption(
                 "No assessment has been run for the current location. "
                 "Select a valid location and use the Assess button."
             )
+
         else:
             render_assessment_results(workflow_result)
 
@@ -356,6 +402,7 @@ def main():
                 st.session_state["selection_error"] = str(exc)
                 st.session_state["selected_location"] = None
                 st.session_state["assessment_result"] = None
+                st.session_state["assessment_error"] = None
 
     with assessment_column:
         st.subheader("Location Assessment")
@@ -404,6 +451,7 @@ def main():
             except ValueError as exc:
                 st.session_state["selected_location"] = None
                 st.session_state["assessment_result"] = None
+                st.session_state["assessment_error"] = None
                 st.session_state["selection_error"] = str(exc)
                 st.rerun()
 
