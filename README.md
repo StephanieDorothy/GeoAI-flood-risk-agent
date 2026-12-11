@@ -197,7 +197,8 @@ Phase 11 — Production Raster Integration and End-to-End Validation — is comp
 - Phase 6 — Factor Standardization
 - Phase 7 — Spatial Alignment and MCDA Preparation
 - Phase 8 — MCDA Flood-Susceptibility Modelling
-- Phase 9 — Spatial Diagnostics, Sensitivity, Uncertainty, External Validation, and Scientific Synthesis- Phase 10 — Deterministic GeoAI Interpretation, Integration Testing, and Documentation
+- Phase 9 — Spatial Diagnostics, Sensitivity, Uncertainty, External Validation, and Scientific Synthesis
+- Phase 10 — Deterministic GeoAI Interpretation, Integration Testing, and Documentation
 - Phase 11 — Production Raster Integration, Reusable Workflow, End-to-End Validation, and Documentation
 - Phase 12 — Application Requirements, UX Design, Technical Architecture, and Production Data/Interpreter Inventory
 
@@ -397,7 +398,6 @@ Five factors were established for the MCDA framework.
 | Slope | Terrain steepness representation |
 | Distance to rivers | Hydrological-proximity representation |
 | Land cover | Surface and land-cover characteristics || Population | Population-related exposure consideration |
-
 These factors represent different environmental and exposure dimensions. They do not collectively constitute a complete dynamic simulation of flooding.
 
 ## Elevation
@@ -597,7 +597,6 @@ Primary output:
 
 Primary output:
 `data/analysis/mcda/flood_susceptibility_classified.tif`
-
 The classified raster contains five relative susceptibility classes, with class identifier 0 used for NoData.
 
 ## Phase 8 validation
@@ -1197,7 +1196,6 @@ Python and package versions can change as the project evolves. The `requirements
 ---
 
 # Repository Structure
-
 The repository is organized around source code, technical documentation, automated tests, configuration, and analytical data directories.
 
 The following structure highlights the principal project components. Individual files and subdirectories may evolve as development continues.
