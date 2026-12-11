@@ -177,7 +177,7 @@ A projected coordinate system supports distance calculations, raster processing,
 
 # Project Status
 
-## Current project status: Phases 1–12 completed; Phase 13 in progress (Sessions 1–6 complete)
+## Current project status: Phases 1–12 completed; Phase 13 in progress (Sessions 1–7 complete)
 
 Phases 1–8 established the core geospatial processing and AHP-weighted MCDA modelling workflow.
 
@@ -197,8 +197,7 @@ Phase 11 — Production Raster Integration and End-to-End Validation — is comp
 - Phase 6 — Factor Standardization
 - Phase 7 — Spatial Alignment and MCDA Preparation
 - Phase 8 — MCDA Flood-Susceptibility Modelling
-- Phase 9 — Spatial Diagnostics, Sensitivity, Uncertainty, External Validation, and Scientific Synthesis
-- Phase 10 — Deterministic GeoAI Interpretation, Integration Testing, and Documentation
+- Phase 9 — Spatial Diagnostics, Sensitivity, Uncertainty, External Validation, and Scientific Synthesis- Phase 10 — Deterministic GeoAI Interpretation, Integration Testing, and Documentation
 - Phase 11 — Production Raster Integration, Reusable Workflow, End-to-End Validation, and Documentation
 - Phase 12 — Application Requirements, UX Design, Technical Architecture, and Production Data/Interpreter Inventory
 
@@ -236,7 +235,7 @@ Phase 11 — Production Raster Integration and End-to-End Validation — is comp
 | 10 | Deterministic GeoAI interpretation, testing, and documentation | Completed |
 | 11 | Production raster integration and end-to-end validation | Completed — Sessions 1-7 accepted |
 | 12 | Application requirements, UX design, technical architecture, and production data/interpreter inventory | Completed — Sessions 1-5 accepted |
-| 13 | User-facing Streamlit decision-support application | In progress — Sessions 1-6 complete |
+| 13 | User-facing Streamlit decision-support application | In progress — Sessions 1-7 complete |
 
 **Important:** The current model is a relative susceptibility framework. The UNOSAT comparison did not demonstrate the expected positive relationship between higher susceptibility scores and observed flooding in the evaluated May 2024 reference sample. The model is not presented as a calibrated or validated, generalizable flood-prediction system.
 
@@ -317,7 +316,7 @@ Documentation, Demonstration and
 Professional Portfolio Finalization
 ```
 
-Phases 1–12 are complete. Phases 13–16 cover the user-facing application, end-to-end quality and usability, deployment and reproducible delivery, and professional portfolio finalization. Phase 12 is complete: Sessions 1–5 established the application requirements, approved the initial screen layout and UX wireframe, defined interaction behaviour, approved the technical architecture, and verified the production data and interpreter interface. Phase 13 is in progress; Sessions 1–6 are complete and documented. Sessions 1–5 established the Streamlit application foundation, integrated the production susceptibility map, implemented location selection, and validated selected locations against the Nairobi boundary and original production raster. Session 6 connected validated production cells to the existing interpreter, displayed score-verified assessment results and factor explanations, and passed two user-confirmed browser interaction tests: rejecting an outside-Nairobi location and clearing an earlier assessment after a new location is selected. Application integration and broader quality testing continue in Phase 13. Phases 14–16 have not started.
+Phases 1–12 are complete. Phases 13–16 cover the user-facing application, end-to-end quality and usability, deployment and reproducible delivery, and professional portfolio finalization. Phase 12 is complete: Sessions 1–5 established the application requirements, approved the initial screen layout and UX wireframe, defined interaction behaviour, approved the technical architecture, and verified the production data and interpreter interface. Phase 13 is in progress; Sessions 1–7 are complete and documented. Sessions 1–5 established the Streamlit application foundation, integrated the production susceptibility map, implemented map/manual location selection, and validated selected locations against the Nairobi boundary and original production raster. Session 6 connected validated production cells to the existing interpreter and displayed score-verified assessment results and factor explanations. Session 7 added explicit clearing of assessment results, preserved the selected location after clearing, supported reassessment of the same location, reset stale results on a new selection, and exposed a retry action after assessment failure; the user confirmed the requested browser interaction checks passed. Application integration testing and Phase 13 closeout remain in progress. Phases 14–16 have not started.
 
 ---
 
@@ -397,8 +396,7 @@ Five factors were established for the MCDA framework.
 | Elevation | Terrain-related susceptibility representation |
 | Slope | Terrain steepness representation |
 | Distance to rivers | Hydrological-proximity representation |
-| Land cover | Surface and land-cover characteristics |
-| Population | Population-related exposure consideration |
+| Land cover | Surface and land-cover characteristics || Population | Population-related exposure consideration |
 
 These factors represent different environmental and exposure dimensions. They do not collectively constitute a complete dynamic simulation of flooding.
 
@@ -598,7 +596,6 @@ Primary output:
 ## Classified susceptibility raster
 
 Primary output:
-
 `data/analysis/mcda/flood_susceptibility_classified.tif`
 
 The classified raster contains five relative susceptibility classes, with class identifier 0 used for NoData.
@@ -798,7 +795,6 @@ The chi-square test reported:
 | Degrees of freedom | 4 |
 | Cramér's V | 0.130803 |
 | Minimum expected cell count | Approximately 20.36 |
-
 The chi-square result indicates an association between the categorical variables in the observed sample. Cramér's V indicates that the magnitude of the categorical association is modest.
 
 Statistical association does not mean the model correctly ranks flood locations.
@@ -998,7 +994,6 @@ The numbered subphases above describe the implementation sequence. The following
 ## 10.2 Implemented Components
 
 The deterministic interpreter is implemented in `src/interpreter/`.
-
 | Component | Module | Responsibility |
 |---|---|---|
 | Input validation | `input_loader.py` | Loads and validates model factors, susceptibility, grid properties, masks, and AHP metadata. |
@@ -1197,7 +1192,6 @@ Install the project's declared dependencies with:
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
-
 Python and package versions can change as the project evolves. The `requirements.txt` file and the environment used for a particular test run are the authoritative records of dependencies.
 
 ---
@@ -1397,7 +1391,6 @@ cd GeoAI-flood-risk-agent
 ```
 
 ## 3. Create a virtual environment
-
 ```powershell
 python -m venv .venv
 ```
@@ -1597,8 +1590,7 @@ This follows the project's established workflow of pushing source code and docum
 3. Keep processing stages modular.
 4. Validate outputs before moving to dependent stages.
 5. Use QGIS for visual verification where appropriate.
-6. Document methodological decisions.
-7. Use version control for source code and documentation.
+6. Document methodological decisions.7. Use version control for source code and documentation.
 8. Keep relative paths wherever practical.
 9. Preserve negative and inconclusive validation findings.
 10. Do not adjust the model merely to obtain a more favourable result against one reference event.
@@ -1699,7 +1691,7 @@ Planned work:
 
 **Session 5 completed — Production Data and Interpreter Integration Inventory:** The five authoritative factor rasters, continuous susceptibility raster, and Nairobi boundary were confirmed at their configured paths. The existing `load_model_inputs()` and `run_interpreter_workflow(model_inputs, row, column)` interfaces were inspected and confirmed as the intended read-only integration path. The `src/app` directory is currently empty, and Streamlit, Folium, and Streamlit-Folium are not installed. These are Phase 13 implementation prerequisites. The inventory is documented in [Phase 12 Data and Interpreter Inventory](Docs/phase12_data_and_interpreter_inventory.md).
 
-**Phase 12 status:** Sessions 1–5 are complete and documented. Requirements, UX, interaction behaviour, technical architecture, and production data/interpreter integration inventory are established. Phase 12 remains in progress only if further requirements or design work are identified; application implementation has not started and remains Phase 13 work.
+**Phase 12 status:** Sessions 1–5 are complete and documented. Requirements, UX, interaction behaviour, technical architecture, and production data/interpreter integration inventory are established. Phase 12 is complete; application implementation is being carried out in Phase 13.
 
 ### Phase 13 — User-Facing Spatial Decision-Support Application
 
@@ -1716,6 +1708,10 @@ Planned work:
 
 **Session 5 completed — Spatial Location Validation:** Implemented ordered WGS 84 parsing, EPSG:4326-to-EPSG:32737 transformation, Nairobi boundary coverage, original continuous production-raster extent, and valid-data/NoData checks. Analytical row and column indices are resolved from the original production raster transform, never from the display raster. The focused standard-library test suite passed all 17 tests, including outside-boundary, outside-raster, NoData, and boundary-edge cases. A representative real Nairobi location (-1.2864, 36.8172) passed against production data and resolved to row 453, column 566. The user visually verified the validation result in the running Streamlit application. Compilation, dependency, whitespace, and interpreter-protection checks passed; no assessment or score is generated in this session. The session record is documented in [Phase 13 Session 5 — Spatial Location Validation](Docs/phase13_session5_spatial_location_validation.md).
 
+
+**Session 6 completed — Interpreter Integration and Assessment Results:** Connected validated production-cell selections to the existing interpreter through the application assessment service. Added a results view for score-verification status, stored and reconstructed scores, weighted factor contributions, interpretation, and limitations. The user confirmed a successful Nairobi assessment and browser checks for rejecting an outside-Nairobi location and clearing a stale result after selecting a new location. The interpreter and production analytical inputs were not changed. The session record is documented in [Phase 13 Session 6 — Interpreter Integration and Assessment Results](Docs/phase13_session6_interpreter_integration_and_assessment_results.md).
+
+**Session 7 completed — Results, Clear and Retry Interactions:** Added a clear-results control that preserves the selected location, supports reassessment of the same location, clears stale results when a new location is selected, and offers a retry action after an assessment failure. The user confirmed the requested local browser interaction checks passed. Only the application entry point was changed; the interpreter, assessment service, results view, and production analytical inputs were not modified. The session record is documented in [Phase 13 Session 7 — Results, Clear and Retry Interactions](Docs/phase13_session7_results_clear_and_retry_interactions.md).
 
 **Purpose:** Build the first working application on top of the completed geospatial engine.
 
@@ -1798,7 +1794,6 @@ These enhancements should be considered as separately scoped research work. They
 **Scientific guardrail for every future phase:** The current MCDA output remains a relative susceptibility index, not a calibrated flood probability, real-time forecast, or complete measure of flood risk. Population remains an exposure-related factor, not a physical flood-generating mechanism. The negative or inconclusive findings from the existing UNOSAT comparison must remain visible and must not be tuned away to make the application appear more predictive.
 
 **Roadmap status:** Phases 1–11 are complete. Phases 12–16 are proposed and not yet started. We will work through them sequentially, review each phase against its acceptance gate, and update this roadmap only when evidence supports a status change.
-
 ## Additional research directions:
 
 - Obtaining independent reference observations for additional flood events.
@@ -1922,8 +1917,8 @@ Phase 11  Production Raster Integration      COMPLETED - SESSIONS 1-7 ACCEPTED
 
 CURRENT STATUS:
 Phases 1–12 are complete.
-Phase 13 is in progress; Sessions 1–5 are complete.
-Phase 13 Sessions 1–5 are complete; the local application now displays the production susceptibility map, supports map/manual location selection, and validates selected locations against the original production data. Interpreter integration is the next implementation step.
+Phase 13 is in progress; Sessions 1–7 are complete.
+The local application displays the production susceptibility map, supports map/manual location selection, validates locations against the original production data, invokes the existing interpreter, displays verified assessment results, and supports clear, reassessment, and retry interactions. Phase 13 integration testing and closeout remain.
 Phase 11 acceptance is documented in Docs/phase11_production_raster_integration.md.
 Phase 12 Session 5 inventory is documented in Docs/phase12_data_and_interpreter_inventory.md.
 
