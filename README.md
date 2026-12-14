@@ -177,7 +177,7 @@ A projected coordinate system supports distance calculations, raster processing,
 
 # Project Status
 
-## Current project status: Phases 1–12 completed; Phase 13 in progress (Sessions 1–7 complete)
+## Current project status: Phases 1–13 completed; Phase 14 ready to begin
 
 Phases 1–8 established the core geospatial processing and AHP-weighted MCDA modelling workflow.
 
@@ -299,7 +299,7 @@ PHASE 12 (COMPLETED)
 Application Requirements and UX Design
         |
         v
-PHASE 13 (IN PROGRESS)
+PHASE 13 (COMPLETED)
 User-Facing Decision-Support Application
 (Streamlit + interactive mapping)
         |
@@ -317,7 +317,7 @@ Documentation, Demonstration and
 Professional Portfolio Finalization
 ```
 
-Phases 1–12 are complete. Phases 13–16 cover the user-facing application, end-to-end quality and usability, deployment and reproducible delivery, and professional portfolio finalization. Phase 12 is complete: Sessions 1–5 established the application requirements, approved the initial screen layout and UX wireframe, defined interaction behaviour, approved the technical architecture, and verified the production data and interpreter interface. Phase 13 is in progress; Sessions 1–7 are complete and documented. Sessions 1–5 established the Streamlit application foundation, integrated the production susceptibility map, implemented map/manual location selection, and validated selected locations against the Nairobi boundary and original production raster. Session 6 connected validated production cells to the existing interpreter and displayed score-verified assessment results and factor explanations. Session 7 added explicit clearing of assessment results, preserved the selected location after clearing, supported reassessment of the same location, reset stale results on a new selection, and exposed a retry action after assessment failure; the user confirmed the requested browser interaction checks passed. Application integration testing and Phase 13 closeout remain in progress. Phases 14–16 have not started.
+Phases 1–13 are complete. Phase 12 established the application requirements, approved UX and interaction behaviour, technical architecture, and production data/interpreter integration inventory. Phase 13 delivered the local Streamlit decision-support application with production susceptibility mapping, map/manual location selection, spatial validation, interpreter-backed assessments, score-verified results, and clear/reassess/retry interactions. Session 8 completed integration verification: source compilation passed, the automated suite reported 138 passed and 3 subtests passed, Git whitespace validation passed, the application launched successfully, and the user confirmed the end-to-end browser checks. The error/retry interaction had already been verified during Session 7. Phase 13 is accepted and closed; its record is documented in [Phase 13 Session 8 — Integration Testing and Phase Closeout](Docs/phase13_session8_integration_testing_and_phase_closeout.md). Phase 14 — End-to-End Testing, Quality and Usability — is next. Phases 15–16 have not started.
 
 ---
 
@@ -1711,6 +1711,8 @@ Planned work:
 
 **Session 7 completed — Results, Clear and Retry Interactions:** Added a clear-results control that preserves the selected location, supports reassessment of the same location, clears stale results when a new location is selected, and offers a retry action after an assessment failure. The user confirmed the requested local browser interaction checks passed. Only the application entry point was changed; the interpreter, assessment service, results view, and production analytical inputs were not modified. The session record is documented in [Phase 13 Session 7 — Results, Clear and Retry Interactions](Docs/phase13_session7_results_clear_and_retry_interactions.md).
 
+**Session 8 completed — Integration Testing and Phase Closeout:** Python source compilation passed; the automated suite reported 138 passed and 3 subtests passed with no failures; Git whitespace validation passed; the local Streamlit application launched successfully; and the user confirmed the valid-assessment, clear/reassess, location-change, and invalid-location browser workflows. The error/retry interaction had already been verified during Session 7. Six untracked local files were preserved and excluded from the documentation update. No interpreter, production raster, AHP weight, or model calculation was changed. Phase 13 is accepted and closed. The closeout record is documented in [Phase 13 Session 8 — Integration Testing and Phase Closeout](Docs/phase13_session8_integration_testing_and_phase_closeout.md).
+
 **Purpose:** Build the first working application on top of the completed geospatial engine.
 
 Planned work:
@@ -1914,9 +1916,9 @@ Phase 11  Production Raster Integration      COMPLETED - SESSIONS 1-7 ACCEPTED
           and End-to-End Validation
 
 CURRENT STATUS:
-Phases 1–12 are complete.
-Phase 13 is in progress; Sessions 1–7 are complete.
-The local application displays the production susceptibility map, supports map/manual location selection, validates locations against the original production data, invokes the existing interpreter, displays verified assessment results, and supports clear, reassessment, and retry interactions. Phase 13 integration testing and closeout remain.
+Phases 1–13 are complete.
+Phase 14 — End-to-End Testing, Quality and Usability — is next.
+The local application displays the production susceptibility map, supports map/manual location selection, validates locations against the original production data, invokes the existing interpreter, displays verified assessment results, and supports clear, reassessment, and retry interactions. Phase 13 integration testing and closeout are documented in Docs/phase13_session8_integration_testing_and_phase_closeout.md.
 Phase 11 acceptance is documented in Docs/phase11_production_raster_integration.md.
 Phase 12 Session 5 inventory is documented in Docs/phase12_data_and_interpreter_inventory.md.
 
