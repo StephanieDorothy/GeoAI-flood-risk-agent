@@ -31,7 +31,8 @@ The project deliberately distinguishes between building a technically reproducib
 19. [Model Strengths and Limitations](#model-strengths-and-limitations)
 20. [Phase 10: GeoAI Interpretation and Decision Support](#phase-10-geoai-interpretation-and-decision-support)
 21. [Phase 11: Production Raster Integration and Validation](#phase-11-production-raster-integration-and-validation)
-22. [Technologies](#technologies)
+22. [Application Development and Release Roadmap: Phases 12–16](#application-development-and-release-roadmap-phases-12-16)
+23. [Technologies](#technologies)
 23. [Development Environment](#development-environment)
 24. [Repository Structure](#repository-structure)
 25. [Analytical Data Flow](#analytical-data-flow)
@@ -177,15 +178,13 @@ A projected coordinate system supports distance calculations, raster processing,
 
 # Project Status
 
-## Current project status: Phases 1–13 completed; Phase 14 ready to begin
+## Current project status: Phases 1–13 completed; Phase 14 in progress (Sessions 1–2 completed)
 
-Phases 1–8 established the core geospatial processing and AHP-weighted MCDA modelling workflow.
-
-Phase 9 completed the spatial diagnostics, sensitivity and robustness analysis, uncertainty assessment, UNOSAT external comparison, statistical evaluation, scientific interpretation, and documentation.
-
-Phase 10 completed the deterministic interpretation layer, component and integration testing, and technical documentation. The current documented implementation therefore reaches the end of Phase 10.
+Phases 1–8 established the core geospatial processing and AHP-weighted MCDA modelling workflow. Phase 9 completed the spatial diagnostics, sensitivity and robustness analysis, uncertainty assessment, UNOSAT external comparison, statistical evaluation, scientific interpretation, and documentation. Phase 10 completed the deterministic interpretation layer, component and integration testing, and technical documentation.
 
 Phase 11 — Production Raster Integration and End-to-End Validation — is complete. Sessions 1–7 established and tested production-raster loading, single-cell and multi-cell interpretation, input failure handling, CLI success/failure behaviour, Rasterio/NumPy compatibility, and a reusable interpreter workflow. The final interpreter regression suite passed 121 tests with deprecation warnings treated as errors. The production CLI passed against the five factor rasters and stored susceptibility output, with 553,860 common valid cells and zero reported reconstruction error. The P10, P50, and P90 production-cell workflows also passed score reconstruction. The input-loader module achieved 86% coverage; this is module-specific, not whole-project coverage. Phase 11 acceptance is documented in the [production integration report](Docs/phase11_production_raster_integration.md).
+
+Phase 12 — Application Requirements and UX Design — is complete (Sessions 1–5). Phase 13 — User-Facing Spatial Decision-Support Application — is complete and formally closed after Session 8 integration testing. Phase 14 — End-to-End Testing, Quality and Usability — is underway. Sessions 1–2 have established the testing strategy and coverage matrix, added automated assessment-service and results-view tests, and passed the full regression suite with 158 tests and 15 subtests. The current Phase 14 work is documented in the [Session 1 testing strategy](Docs/phase14_session1_end_to_end_testing_strategy_and_coverage_matrix.md) and [Session 2 test report](Docs/phase14_session2_assessment_service_and_results_view_testing.md).
 
 ### Completed phases
 
@@ -201,6 +200,7 @@ Phase 11 — Production Raster Integration and End-to-End Validation — is comp
 - Phase 10 — Deterministic GeoAI Interpretation, Integration Testing, and Documentation
 - Phase 11 — Production Raster Integration, Reusable Workflow, End-to-End Validation, and Documentation
 - Phase 12 — Application Requirements, UX Design, Technical Architecture, and Production Data/Interpreter Inventory
+- Phase 13 — User-Facing Streamlit Decision-Support Application
 
 ### Phase 9 analytical activities completed
 
@@ -236,7 +236,8 @@ Phase 11 — Production Raster Integration and End-to-End Validation — is comp
 | 10 | Deterministic GeoAI interpretation, testing, and documentation | Completed |
 | 11 | Production raster integration and end-to-end validation | Completed — Sessions 1-7 accepted |
 | 12 | Application requirements, UX design, technical architecture, and production data/interpreter inventory | Completed — Sessions 1-5 accepted |
-| 13 | User-facing Streamlit decision-support application | In progress — Sessions 1-7 complete |
+| 13 | User-facing Streamlit decision-support application | Completed — Sessions 1-8 accepted |
+| 14 | End-to-end testing, quality and usability | In progress — Sessions 1-2 completed; further application, map and end-to-end testing remains |
 
 **Important:** The current model is a relative susceptibility framework. The UNOSAT comparison did not demonstrate the expected positive relationship between higher susceptibility scores and observed flooding in the evaluated May 2024 reference sample. The model is not presented as a calibrated or validated, generalizable flood-prediction system.
 
@@ -304,7 +305,7 @@ User-Facing Decision-Support Application
 (Streamlit + interactive mapping)
         |
         v
-PHASE 14 (PROPOSED)
+PHASE 14 (IN PROGRESS — SESSIONS 1–2 COMPLETE)
 End-to-End Testing, Quality and Usability
         |
         v
@@ -317,7 +318,9 @@ Documentation, Demonstration and
 Professional Portfolio Finalization
 ```
 
-Phases 1–13 are complete. Phase 12 established the application requirements, approved UX and interaction behaviour, technical architecture, and production data/interpreter integration inventory. Phase 13 delivered the local Streamlit decision-support application with production susceptibility mapping, map/manual location selection, spatial validation, interpreter-backed assessments, score-verified results, and clear/reassess/retry interactions. Session 8 completed integration verification: source compilation passed, the automated suite reported 138 passed and 3 subtests passed, Git whitespace validation passed, the application launched successfully, and the user confirmed the end-to-end browser checks. The error/retry interaction had already been verified during Session 7. Phase 13 is accepted and closed; its record is documented in [Phase 13 Session 8 — Integration Testing and Phase Closeout](Docs/phase13_session8_integration_testing_and_phase_closeout.md). Phase 14 — End-to-End Testing, Quality and Usability — is next. Phases 15–16 have not started.
+Phases 1–13 are complete. Phase 12 established the application requirements, approved UX and interaction behaviour, technical architecture, and production data/interpreter integration inventory. Phase 13 delivered the local Streamlit decision-support application with production susceptibility mapping, map/manual location selection, spatial validation, interpreter-backed assessments, score-verified results, and clear/reassess/retry interactions. Session 8 completed integration verification: source compilation passed, the automated suite reported 138 passed and 3 subtests passed, Git whitespace validation passed, the application launched successfully, and the user confirmed the end-to-end browser checks. The error/retry interaction had already been verified during Session 7. Phase 13 is accepted and closed; its record is documented in [Phase 13 Session 8 — Integration Testing and Phase Closeout](Docs/phase13_session8_integration_testing_and_phase_closeout.md).
+
+Phase 14 is now in progress. Session 1 established the end-to-end testing strategy and coverage matrix. Session 2 added automated tests for the assessment service and results presentation; the focused modules passed, and the complete regression suite reported 158 passed and 15 subtests passed with no failures. The [Session 1 testing strategy](Docs/phase14_session1_end_to_end_testing_strategy_and_coverage_matrix.md) and [Session 2 test report](Docs/phase14_session2_assessment_service_and_results_view_testing.md) record the work. Remaining Phase 14 priorities include Streamlit state and interaction tests, map-view and resource-initialization tests, and broader end-to-end validation. Phases 15–16 have not started.
 
 ---
 
@@ -1617,9 +1620,9 @@ The project reports these distinctions explicitly.
 
 ---
 
-# Future Research Directions
+# Application Development and Release Roadmap: Phases 12–16
 
-Phases 1–11 are complete. Phase 11 integrated the production factor and susceptibility rasters, strengthened input and CLI failure handling, resolved the observed Rasterio/NumPy compatibility warning, and introduced a reusable interpretation workflow. The complete interpreter suite passed 121 tests with deprecation warnings treated as errors. The input-loader module achieved 86% coverage; this figure is module-specific. The production CLI and P10/P50/P90 production-cell workflows passed with zero reported reconstruction difference. Phase 11 closure is recorded in the [production integration report](Docs/phase11_production_raster_integration.md). No user-facing application has been implemented yet.
+Phases 1–13 are complete, and Phase 14 is in progress. Phase 11 integrated the production factor and susceptibility rasters, strengthened input and CLI failure handling, resolved the observed Rasterio/NumPy compatibility warning, and introduced a reusable interpretation workflow. The complete interpreter suite passed 121 tests with deprecation warnings treated as errors. The input-loader module achieved 86% coverage; this figure is module-specific. The production CLI and P10/P50/P90 production-cell workflows passed with zero reported reconstruction difference. Phase 11 closure is recorded in the [production integration report](Docs/phase11_production_raster_integration.md). The local Streamlit application was delivered and Phase 13 was formally closed on 14 December 2026.
 
 ## Phase 11 completion record
 
@@ -1629,13 +1632,9 @@ Sessions 1–7 completed the production raster audit, real-cell interpretation, 
 
 The 86% coverage figure applies only to `src/interpreter/input_loader.py`. Phase 11 acceptance demonstrates computational and software integration consistency, not predictive flood accuracy. The model remains a relative susceptibility index, not a calibrated flood probability or operational forecast. Full acceptance evidence is available in the [Phase 11 production integration report](Docs/phase11_production_raster_integration.md).
 
-## Proposed future development roadmap: Phases 12–16
+## Development and release status
 
-Phase 11 is complete. The remaining work is organized into five proposed phases so that development proceeds from a clearly defined user need to a tested, deployed, documented, and professionally presented application.
-
-**Streamlit is the preferred initial framework to evaluate**, not an irrevocable technology decision. It is a practical candidate for a Python-based interface that can call the existing geospatial and deterministic interpretation modules. The final framework and mapping library choices will be confirmed in Phase 12 after requirements, usability, performance, and deployment needs are assessed.
-
-The phases below are the agreed planning compass for project completion. They are proposed future work and must only be marked complete when their deliverables and acceptance checks have actually been met.
+Phase 12 (requirements and UX design) and Phase 13 (the local Streamlit/Folium application) are complete. Phase 14 is the active quality-assurance phase; its first two sessions are complete, while application interaction, map-view, resource-initialization and broader end-to-end testing remain. Phases 15–16 are planned and have not started. The roadmap below records completed implementation evidence and the remaining release work; future phases must only be marked complete when their deliverables and acceptance checks have actually been met.
 
 ### Intended user experience
 
@@ -1652,12 +1651,12 @@ The future application may allow a user to:
 
 The application must communicate that the current MCDA output is a **relative susceptibility index**, not a calibrated flood probability, real-time forecast, or complete measure of flood risk. Population remains an exposure-related factor and must not be presented as a physical flood-generating mechanism.
 
-### Proposed application architecture
+### Implemented application architecture
 
 The interface should remain separate from the analytical engine:
 
-- **Streamlit (proposed):** user interface, controls, map interaction, and presentation of results.
-- **Folium or PyDeck (to be evaluated):** interactive geospatial map presentation.
+- **Streamlit:** user interface, controls, map interaction, and presentation of results.
+- **Folium with Streamlit-Folium:** interactive geospatial map presentation.
 - **Rasterio and GeoPandas:** access to and handling of raster and vector data.
 - **Existing deterministic interpreter:** validated input data, cell selection, factor evidence, weighted contributions, score verification, and explanation generation.
 - **Reusable workflow entry point:** `run_interpreter_workflow(model_inputs, row, column)` in `src/interpreter/workflow.py`, which coordinates the interpretation components for a selected raster cell.
@@ -1689,7 +1688,7 @@ Planned work:
 
 **Session 5 completed — Production Data and Interpreter Integration Inventory:** The five authoritative factor rasters, continuous susceptibility raster, and Nairobi boundary were confirmed at their configured paths. The existing `load_model_inputs()` and `run_interpreter_workflow(model_inputs, row, column)` interfaces were inspected and confirmed as the intended read-only integration path. The `src/app` directory is currently empty, and Streamlit, Folium, and Streamlit-Folium are not installed. These are Phase 13 implementation prerequisites. The inventory is documented in [Phase 12 Data and Interpreter Inventory](Docs/phase12_data_and_interpreter_inventory.md).
 
-**Phase 12 status:** Sessions 1–5 are complete and documented. Requirements, UX, interaction behaviour, technical architecture, and production data/interpreter integration inventory are established. Phase 12 is complete; application implementation is being carried out in Phase 13.
+**Phase 12 status:** Sessions 1–5 are complete and documented. Requirements, UX, interaction behaviour, technical architecture, and production data/interpreter integration inventory are established. Phase 12 is complete; the approved application was implemented and integrated during Phase 13.
 
 ### Phase 13 — User-Facing Spatial Decision-Support Application
 
@@ -1724,15 +1723,18 @@ Planned work:
 - Present the relative susceptibility score and available class, five factor scores, weighted contributions, and deterministic explanation.
 - Display data-quality information and clear scientific limitations alongside the result.
 
-**Phase 13 deliverable:** a working local application that connects the map interaction to the real production interpreter.
-
-**Acceptance gate:** A user can select a valid location and receive a consistent, verified interpretation; invalid selections fail safely and transparently.
+**Phase 13 outcome:** Delivered and accepted. The local application connects map/manual location selection to spatial validation and the existing production interpreter, presents score-verified results and limitations, and supports clear, reassessment and retry interactions. Phase 13 was formally closed after Session 8 integration checks on 14 December 2026. See the [Phase 13 closeout record](Docs/phase13_session8_integration_testing_and_phase_closeout.md).
 
 ### Phase 14 — End-to-End Testing, Quality and Usability
 
 **Purpose:** Verify that the complete user-facing experience behaves correctly, not just that individual Python modules pass tests.
 
-Planned work:
+**Progress as of 15 December 2026:**
+
+- **Session 1 completed:** reviewed the existing tests and application architecture, established the coverage matrix, recorded the 138-test / 3-subtest baseline, and prioritized application-layer gaps. See the [Session 1 testing strategy](Docs/phase14_session1_end_to_end_testing_strategy_and_coverage_matrix.md).
+- **Session 2 completed:** added `tests/test_assessment_service.py` and `tests/test_results_view.py`. The focused test modules passed; the full regression suite reported **158 passed, 15 subtests passed, zero failures**. `git diff --check` was clean. See the [Session 2 test report](Docs/phase14_session2_assessment_service_and_results_view_testing.md).
+
+**Remaining planned work:**
 - Test the full journey from map selection or coordinate entry through to the displayed explanation.
 - Test coordinate transformations, raster-cell selection, boundaries, NoData cells, invalid inputs, missing data, and failed score verification.
 - Confirm that application results agree with the existing interpreter and stored susceptibility values.
@@ -1742,7 +1744,7 @@ Planned work:
 
 **Phase 14 deliverable:** a tested application with documented test results and resolved release-blocking issues.
 
-**Acceptance gate:** The end-to-end user journey is reliable, numerical outputs remain consistent with the interpreter, and known limitations are visible to users.
+**Acceptance gate:** The end-to-end user journey is reliable, numerical outputs remain consistent with the interpreter, and known limitations are visible to users. Phase 14 is not yet complete; passing the current automated suite does not replace the remaining map, interaction and end-to-end checks.
 
 ### Phase 15 — Deployment and Reproducible Delivery
 
@@ -1793,7 +1795,7 @@ These enhancements should be considered as separately scoped research work. They
 
 **Scientific guardrail for every future phase:** The current MCDA output remains a relative susceptibility index, not a calibrated flood probability, real-time forecast, or complete measure of flood risk. Population remains an exposure-related factor, not a physical flood-generating mechanism. The negative or inconclusive findings from the existing UNOSAT comparison must remain visible and must not be tuned away to make the application appear more predictive.
 
-**Roadmap status:** Phases 1–11 are complete. Phases 12–16 are proposed and not yet started. We will work through them sequentially, review each phase against its acceptance gate, and update this roadmap only when evidence supports a status change.
+**Roadmap status (15 December 2026):** Phases 1–13 are complete. Phase 14 is in progress, with Sessions 1–2 completed. Phases 15–16 are planned and have not started. We will continue sequentially and update each phase only when its acceptance evidence supports a status change.
 ## Additional research directions:
 
 - Obtaining independent reference observations for additional flood events.
@@ -1917,7 +1919,8 @@ Phase 11  Production Raster Integration      COMPLETED - SESSIONS 1-7 ACCEPTED
 
 CURRENT STATUS:
 Phases 1–13 are complete.
-Phase 14 — End-to-End Testing, Quality and Usability — is next.
+Phase 14 — End-to-End Testing, Quality and Usability — IN PROGRESS (Sessions 1–2 complete).
+The Phase 14 regression suite currently reports 158 passed and 15 subtests passed, with zero failures.
 The local application displays the production susceptibility map, supports map/manual location selection, validates locations against the original production data, invokes the existing interpreter, displays verified assessment results, and supports clear, reassessment, and retry interactions. Phase 13 integration testing and closeout are documented in Docs/phase13_session8_integration_testing_and_phase_closeout.md.
 Phase 11 acceptance is documented in Docs/phase11_production_raster_integration.md.
 Phase 12 Session 5 inventory is documented in Docs/phase12_data_and_interpreter_inventory.md.
@@ -1927,7 +1930,16 @@ Deterministic interpretation, regression testing, and technical
 documentation are complete.
 
 PHASE 11 ACCEPTANCE:
-Sessions 1–7 completed. The reusable workflow, production CLI, production multi-cell checks, and complete 121-test interpreter regression suite passed. No production analytical outputs or AHP weights were modified. The user-facing Streamlit application is being implemented in Phase 13.
+Sessions 1–7 completed. The reusable workflow, production CLI, production multi-cell checks, and complete 121-test interpreter regression suite passed. No production analytical outputs or AHP weights were modified.
+
+PHASE 12 ACCEPTANCE:
+Sessions 1–5 completed. Requirements, UX, interaction behaviour, architecture and production data/interpreter integration inventory accepted.
+
+PHASE 13 ACCEPTANCE:
+Sessions 1–8 completed. The local Streamlit/Folium application was integrated with spatial validation and the existing interpreter. Phase 13 closeout was accepted on 14 December 2026.
+
+PHASE 14 CURRENT PROGRESS:
+Sessions 1–2 completed. Assessment-service and results-view tests added. Full regression: 158 passed, 15 subtests passed, zero failures. Remaining work includes Streamlit state/interaction testing, map-view/resource initialization testing, and broader end-to-end validation.
 ```
 
 **Scientific qualification:** The current MCDA scores are relative susceptibility indices, not calibrated flood probabilities. The evaluated UNOSAT comparison did not demonstrate the expected positive relationship between higher susceptibility scores and observed flooding. The temporal mismatch between the 2021 model inputs and the May 2024 reference data is also an important limitation. These findings remain part of the project's documented evidence and guide future development.
