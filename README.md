@@ -31,7 +31,7 @@ The project deliberately distinguishes between building a technically reproducib
 19. [Model Strengths and Limitations](#model-strengths-and-limitations)
 20. [Phase 10: GeoAI Interpretation and Decision Support](#phase-10-geoai-interpretation-and-decision-support)
 21. [Phase 11: Production Raster Integration and Validation](#phase-11-production-raster-integration-and-validation)
-22. [Application Development and Release Roadmap: Phases 12–16](#application-development-and-release-roadmap-phases-12-16)
+22. [Application Development and Release Roadmap: Phases 12–16](#application-development-and-release-roadmap-phases-1216)
 23. [Technologies](#technologies)
 24. [Development Environment](#development-environment)
 25. [Repository Structure](#repository-structure)
