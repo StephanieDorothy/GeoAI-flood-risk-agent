@@ -33,17 +33,17 @@ The project deliberately distinguishes between building a technically reproducib
 21. [Phase 11: Production Raster Integration and Validation](#phase-11-production-raster-integration-and-validation)
 22. [Application Development and Release Roadmap: Phases 12–16](#application-development-and-release-roadmap-phases-12-16)
 23. [Technologies](#technologies)
-23. [Development Environment](#development-environment)
-24. [Repository Structure](#repository-structure)
-25. [Analytical Data Flow](#analytical-data-flow)
-26. [Getting Started](#getting-started)
-27. [Reproducing the Core Workflow](#reproducing-the-core-workflow)
-28. [Data and Reproducibility Policy](#data-and-reproducibility-policy)
-29. [Validation Philosophy](#validation-philosophy)
-30. [Future Research Directions](#future-research-directions)
-31. [Project Development Philosophy](#project-development-philosophy)
-32. [Author](#author)
-33. [License](#license)
+24. [Development Environment](#development-environment)
+25. [Repository Structure](#repository-structure)
+26. [Analytical Data Flow](#analytical-data-flow)
+27. [Getting Started](#getting-started)
+28. [Reproducing the Core Workflow](#reproducing-the-core-workflow)
+29. [Data and Reproducibility Policy](#data-and-reproducibility-policy)
+30. [Validation Philosophy](#validation-philosophy)
+31. [Additional Research Directions](#additional-research-directions)
+32. [Project Development Philosophy](#project-development-philosophy)
+33. [Author](#author)
+34. [License](#license)
 
 ---
 
@@ -309,11 +309,11 @@ PHASE 14 (IN PROGRESS — SESSIONS 1–2 COMPLETE)
 End-to-End Testing, Quality and Usability
         |
         v
-PHASE 15 (PROPOSED)
+PHASE 15 (PLANNED — NOT STARTED)
 Deployment and Reproducible Delivery
         |
         v
-PHASE 16 (PROPOSED)
+PHASE 16 (PLANNED — NOT STARTED)
 Documentation, Demonstration and
 Professional Portfolio Finalization
 ```
@@ -1110,7 +1110,7 @@ The README and technical documentation describe the same completed deterministic
 
 ### Phase 10 completion summary
 
-The six interpreter components, their dedicated unit tests, the integration test module, and the Phase 10 technical documentation have been implemented. The next proposed stage is Phase 11: Production Raster Integration and End-to-End Validation.
+The six interpreter components, their dedicated unit tests, the integration test module, and the Phase 10 technical documentation were implemented. At the Phase 10 handoff, the next planned stage was Phase 11: Production Raster Integration and End-to-End Validation; Phase 11 has since been completed.
 
 ---
 # Phase 11: Production Raster Integration and Validation
@@ -1636,9 +1636,9 @@ The 86% coverage figure applies only to `src/interpreter/input_loader.py`. Phase
 
 Phase 12 (requirements and UX design) and Phase 13 (the local Streamlit/Folium application) are complete. Phase 14 is the active quality-assurance phase; its first two sessions are complete, while application interaction, map-view, resource-initialization and broader end-to-end testing remain. Phases 15–16 are planned and have not started. The roadmap below records completed implementation evidence and the remaining release work; future phases must only be marked complete when their deliverables and acceptance checks have actually been met.
 
-### Intended user experience
+### Delivered first-release user experience
 
-The future application may allow a user to:
+The first-release application supports the following workflow:
 
 1. View an interactive map of Nairobi County and the available relative flood-susceptibility surface.
 2. Select a location on the map or provide geographic coordinates.
@@ -1712,16 +1712,16 @@ Planned work:
 
 **Session 8 completed — Integration Testing and Phase Closeout:** Python source compilation passed; the automated suite reported 138 passed and 3 subtests passed with no failures; Git whitespace validation passed; the local Streamlit application launched successfully; and the user confirmed the valid-assessment, clear/reassess, location-change, and invalid-location browser workflows. The error/retry interaction had already been verified during Session 7. Six untracked local files were preserved and excluded from the documentation update. No interpreter, production raster, AHP weight, or model calculation was changed. Phase 13 is accepted and closed. The closeout record is documented in [Phase 13 Session 8 — Integration Testing and Phase Closeout](Docs/phase13_session8_integration_testing_and_phase_closeout.md).
 
-**Purpose:** Build the first working application on top of the completed geospatial engine.
+**Purpose (achieved):** Build the first working application on top of the completed geospatial engine.
 
-Planned work:
-- Create the application interface and interactive Nairobi County map.
-- Allow users to select a map location or provide geographic coordinates.
-- Transform and validate the selected location against the model grid, identify its raster cell, and handle invalid or NoData locations.
-- Load and validate production model inputs through the established input-loading process, then reuse them for multiple requests where appropriate.
-- Call `run_interpreter_workflow(model_inputs, row, column)` for each valid selection; do not reimplement the analytical calculations in the interface.
-- Present the relative susceptibility score and available class, five factor scores, weighted contributions, and deterministic explanation.
-- Display data-quality information and clear scientific limitations alongside the result.
+**Delivered scope:**
+- Implemented the Streamlit interface and interactive Nairobi County susceptibility map.
+- Added map-click and WGS 84 coordinate-based location selection.
+- Transformed and validated selected locations against the Nairobi boundary and original production raster, including valid-cell and NoData checks.
+- Loaded and reused production model inputs through the established input-loading process.
+- Connected valid selections to `run_interpreter_workflow(model_inputs, row, column)` without duplicating analytical calculations.
+- Presented score-verified susceptibility results, factor contributions, deterministic interpretation, and scientific limitations.
+- Added clear, reassessment, location-change and retry interactions.
 
 **Phase 13 outcome:** Delivered and accepted. The local application connects map/manual location selection to spatial validation and the existing production interpreter, presents score-verified results and limitations, and supports clear, reassessment and retry interactions. Phase 13 was formally closed after Session 8 integration checks on 14 December 2026. See the [Phase 13 closeout record](Docs/phase13_session8_integration_testing_and_phase_closeout.md).
 
@@ -1796,7 +1796,7 @@ These enhancements should be considered as separately scoped research work. They
 **Scientific guardrail for every future phase:** The current MCDA output remains a relative susceptibility index, not a calibrated flood probability, real-time forecast, or complete measure of flood risk. Population remains an exposure-related factor, not a physical flood-generating mechanism. The negative or inconclusive findings from the existing UNOSAT comparison must remain visible and must not be tuned away to make the application appear more predictive.
 
 **Roadmap status (15 December 2026):** Phases 1–13 are complete. Phase 14 is in progress, with Sessions 1–2 completed. Phases 15–16 are planned and have not started. We will continue sequentially and update each phase only when its acceptance evidence supports a status change.
-## Additional research directions:
+## Additional Research Directions
 
 - Obtaining independent reference observations for additional flood events.
 - Investigating the causes of the observed mismatch between susceptibility scores and the May 2024 flood reference.
