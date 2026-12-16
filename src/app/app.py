@@ -244,6 +244,9 @@ def render_assessment_action(validation_result):
             f"{type(exc).__name__}: {exc}"
         )
 
+        # Rerun immediately so the retry button is rendered.
+        st.rerun()
+
 
 def render_assessment_panel():
     """Display, clear or report the current assessment state."""
