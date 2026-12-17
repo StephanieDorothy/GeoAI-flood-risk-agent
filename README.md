@@ -178,13 +178,13 @@ A projected coordinate system supports distance calculations, raster processing,
 
 # Project Status
 
-## Current project status: Phases 1–13 completed; Phase 14 in progress (Sessions 1–4 completed)
+## Current project status: Phases 1–14 completed; Phase 15 planned
 
 Phases 1–8 established the core geospatial processing and AHP-weighted MCDA modelling workflow. Phase 9 completed the spatial diagnostics, sensitivity and robustness analysis, uncertainty assessment, UNOSAT external comparison, statistical evaluation, scientific interpretation, and documentation. Phase 10 completed the deterministic interpretation layer, component and integration testing, and technical documentation.
 
 Phase 11 — Production Raster Integration and End-to-End Validation — is complete. Sessions 1–7 established and tested production-raster loading, single-cell and multi-cell interpretation, input failure handling, CLI success/failure behaviour, Rasterio/NumPy compatibility, and a reusable interpreter workflow. The final interpreter regression suite passed 121 tests with deprecation warnings treated as errors. The production CLI passed against the five factor rasters and stored susceptibility output, with 553,860 common valid cells and zero reported reconstruction error. The P10, P50, and P90 production-cell workflows also passed score reconstruction. The input-loader module achieved 86% coverage; this is module-specific, not whole-project coverage. Phase 11 acceptance is documented in the [production integration report](Docs/phase11_production_raster_integration.md).
 
-Phase 12 — Application Requirements and UX Design — is complete (Sessions 1–5). Phase 13 — User-Facing Spatial Decision-Support Application — is complete and formally closed after Session 8 integration testing. Phase 14 — End-to-End Testing, Quality and Usability — is underway. Sessions 1–4 have established the testing strategy and added automated assessment-service, results-view, Streamlit interaction, map-view, and spatial-resource initialization tests. The full regression suite now reports **185 passed and 15 subtests passed, with zero failures**. Session 3 also passed all seven focused interaction tests and the user-confirmed browser checks. Session 4 added 20 tests covering map rendering, classified-raster validation, boundary validation, and production spatial-resource initialization failure paths. Python compilation and Git whitespace checks passed. See the [Session 1 testing strategy](Docs/phase14_session1_end_to_end_testing_strategy_and_coverage_matrix.md), [Session 2 test report](Docs/phase14_session2_assessment_service_and_results_view_testing.md), [Session 3 application interaction test report](Docs/phase14_session3_streamlit_application_interaction_testing.md), and [Session 4 map and spatial resource test report](Docs/phase14_session4_map_view_and_spatial_resource_initialization_testing.md).
+Phase 12 — Application Requirements and UX Design — is complete (Sessions 1–5). Phase 13 — User-Facing Spatial Decision-Support Application — is complete and formally closed after Session 8 integration testing. Phase 14 — End-to-End Testing, Quality and Usability — was completed and formally closed on 17 December 2026. Sessions 1–4 established the testing strategy and added automated assessment-service, results-view, Streamlit interaction, map-view, and spatial-resource initialization tests. Session 5 completed two real browser assessments at different Nairobi locations, verified interpreter score reconstruction, confirmed result explanations and limitations, and completed final regression checks. The final regression suite reported **185 passed and 15 subtests passed, with zero failures**. Python compilation and Git whitespace checks passed. The [Phase 14 Session 5 end-to-end validation and closeout report](Docs/phase14_session5_end_to_end_validation_and_phase_closeout.md) records the final evidence, alongside the [Session 1 testing strategy](Docs/phase14_session1_end_to_end_testing_strategy_and_coverage_matrix.md), [Session 2 test report](Docs/phase14_session2_assessment_service_and_results_view_testing.md), [Session 3 application interaction test report](Docs/phase14_session3_streamlit_application_interaction_testing.md), and [Session 4 map and spatial resource test report](Docs/phase14_session4_map_view_and_spatial_resource_initialization_testing.md).
 
 ### Completed phases
 
@@ -237,7 +237,9 @@ Phase 12 — Application Requirements and UX Design — is complete (Sessions 1�
 | 11 | Production raster integration and end-to-end validation | Completed — Sessions 1-7 accepted |
 | 12 | Application requirements, UX design, technical architecture, and production data/interpreter inventory | Completed — Sessions 1-5 accepted |
 | 13 | User-facing Streamlit decision-support application | Completed — Sessions 1-8 accepted |
-| 14 | End-to-end testing, quality and usability | In progress — Sessions 1-4 completed; broader end-to-end validation remains |
+| 14 | End-to-end testing, quality and usability | Completed — Sessions 1–5 accepted; closed 17 December 2026 |
+| 15 | Deployment and reproducible delivery | Planned — not started |
+| 16 | Documentation, demonstration and portfolio finalization | Planned — not started |
 
 **Important:** The current model is a relative susceptibility framework. The UNOSAT comparison did not demonstrate the expected positive relationship between higher susceptibility scores and observed flooding in the evaluated May 2024 reference sample. The model is not presented as a calibrated or validated, generalizable flood-prediction system.
 
@@ -305,7 +307,7 @@ User-Facing Decision-Support Application
 (Streamlit + interactive mapping)
         |
         v
-PHASE 14 (IN PROGRESS — SESSIONS 1–4 COMPLETE)
+PHASE 14 (COMPLETED — 17 DECEMBER 2026)
 End-to-End Testing, Quality and Usability
         |
         v
@@ -1619,7 +1621,7 @@ The project reports these distinctions explicitly.
 
 # Application Development and Release Roadmap: Phases 12–16
 
-Phases 1–13 are complete, and Phase 14 is in progress. Phase 11 integrated the production factor and susceptibility rasters, strengthened input and CLI failure handling, resolved the observed Rasterio/NumPy compatibility warning, and introduced a reusable interpretation workflow. The complete interpreter suite passed 121 tests with deprecation warnings treated as errors. The input-loader module achieved 86% coverage; this figure is module-specific. The production CLI and P10/P50/P90 production-cell workflows passed with zero reported reconstruction difference. Phase 11 closure is recorded in the [production integration report](Docs/phase11_production_raster_integration.md). The local Streamlit application was delivered and Phase 13 was formally closed on 14 December 2026.
+Phases 1–14 are complete. Phase 15 — Deployment and Reproducible Delivery — is the next planned phase. Phase 11 integrated the production factor and susceptibility rasters, strengthened input and CLI failure handling, resolved the observed Rasterio/NumPy compatibility warning, and introduced a reusable interpretation workflow. The complete interpreter suite passed 121 tests with deprecation warnings treated as errors. The input-loader module achieved 86% coverage; this figure is module-specific. The production CLI and P10/P50/P90 production-cell workflows passed with zero reported reconstruction difference. Phase 11 closure is recorded in the [production integration report](Docs/phase11_production_raster_integration.md). The local Streamlit application was delivered and Phase 13 was formally closed on 14 December 2026.
 
 ## Phase 11 completion record
 
@@ -1631,7 +1633,7 @@ The 86% coverage figure applies only to `src/interpreter/input_loader.py`. Phase
 
 ## Development and release status
 
-Phase 12 (requirements and UX design) and Phase 13 (the local Streamlit/Folium application) are complete. Phase 14 is the active quality-assurance phase; its first two sessions are complete, while application interaction, map-view, resource-initialization and broader end-to-end testing remain. Phases 15–16 are planned and have not started. The roadmap below records completed implementation evidence and the remaining release work; future phases must only be marked complete when their deliverables and acceptance checks have actually been met.
+Phases 12 (requirements and UX design), 13 (the local Streamlit/Folium application), and 14 (end-to-end testing, quality and usability) are complete. Phase 14 was formally closed on 17 December 2026 after automated application-layer testing, two successful real browser assessments at different locations, score-verification checks, and final regression validation. Phases 15–16 are planned and have not started. The roadmap below records completed implementation evidence and the remaining release work; future phases must only be marked complete when their deliverables and acceptance checks have actually been met.
 
 ### Delivered first-release user experience
 
@@ -1726,24 +1728,19 @@ Planned work:
 
 **Purpose:** Verify that the complete user-facing experience behaves correctly, not just that individual Python modules pass tests.
 
-**Progress as of 16 December 2026:**
+**Progress and acceptance as of 17 December 2026 — Phase 14 completed:**
 
 - **Session 1 completed:** reviewed the existing tests and application architecture, established the coverage matrix, recorded the 138-test / 3-subtest baseline, and prioritized application-layer gaps. See the [Session 1 testing strategy](Docs/phase14_session1_end_to_end_testing_strategy_and_coverage_matrix.md).
-- **Session 2 completed:** added `tests/test_assessment_service.py` and `tests/test_results_view.py`. The focused test modules passed; the full regression suite reported **158 passed, 15 subtests passed, zero failures**. `git diff --check` was clean. See the [Session 2 test report](Docs/phase14_session2_assessment_service_and_results_view_testing.md).
-- **Session 3 completed:** added seven Streamlit application interaction tests in `tests/test_app_interactions.py` and corrected the assessment-failure rerun behaviour in `src/app/app.py` so the retry action appears immediately. All seven focused tests passed. The full regression suite reported **165 passed, 15 subtests passed, zero failures**. `git diff --check` was clean, and the user confirmed the three requested browser checks, including clearing stale results when selecting a different location. See the [Session 3 application interaction test report](Docs/phase14_session3_streamlit_application_interaction_testing.md).
+- **Session 2 completed:** added `tests/test_assessment_service.py` and `tests/test_results_view.py` to test validation, interpreter handoff, score-verification gating, result rendering and limitations. The full regression suite reported **158 passed, 15 subtests passed, zero failures**. See the [Session 2 test report](Docs/phase14_session2_assessment_service_and_results_view_testing.md).
+- **Session 3 completed:** added seven Streamlit application interaction tests and corrected the assessment-failure rerun behaviour so the retry action appears immediately. The full regression suite reported **165 passed, 15 subtests passed, zero failures**. The user confirmed the main browser interactions, including clearing stale results when selecting a different location. See the [Session 3 application interaction test report](Docs/phase14_session3_streamlit_application_interaction_testing.md).
+- **Session 4 completed:** added 20 tests for map rendering and spatial-resource initialization, including missing resources, invalid spatial metadata, NoData handling, boundary validation and read-only masks. The full regression suite reported **185 passed, 15 subtests passed, zero failures**. See the [Session 4 map and spatial resource test report](Docs/phase14_session4_map_view_and_spatial_resource_initialization_testing.md).
+- **Session 5 completed:** completed two real browser assessments at different valid Nairobi locations. The first resolved to production raster cell row 453, column 566, with susceptibility index 0.753914 and reconstructed score 0.75391442. The second resolved to row 355, column 909, with index 0.882261 and reconstructed score 0.88226062. Both assessments passed score verification within the 1.00e-05 tolerance. Selecting the second location cleared the previous assessment. The user confirmed the factor contributions, interpretation and scientific limitations were visible. Final regression reported **185 passed and 15 subtests passed, zero failures**; Python compilation and `git diff --check` passed. See the [Session 5 end-to-end validation and Phase 14 closeout report](Docs/phase14_session5_end_to_end_validation_and_phase_closeout.md).
 
-**Session 4 completed:** added `tests/test_map_view.py` and `tests/test_spatial_resource_initialization.py`, covering map display layers, selected-location markers, classified raster validation, boundary validation, missing resources, invalid spatial metadata, valid-cell availability, and read-only masks. All 20 focused tests passed. The full regression suite reported **185 passed, 15 subtests passed, zero failures**. Python compilation and `git diff --check` passed. See the [Session 4 map and spatial resource test report](Docs/phase14_session4_map_view_and_spatial_resource_initialization_testing.md).
+**Session 6 disposition:** No separate technical test remained after the Session 5 acceptance work. Formal review and documentation closeout were included in Session 5; no unperformed Session 6 is claimed.
 
-**Remaining planned work:**
-- Test the full journey from map selection or coordinate entry through to the displayed explanation.
-- Confirm that application results agree with the existing interpreter and stored susceptibility values.
-- Check that the interface communicates errors, data limitations, and uncertainty clearly.
-- Assess performance, usability, and understandable presentation with representative test scenarios.
-- Fix issues found and rerun the relevant automated and end-to-end tests.
+**Phase 14 deliverable:** completed. The application has automated application-layer coverage, documented real browser journeys, verified interpreter-consistent results and visible scientific limitations.
 
-**Phase 14 deliverable:** a tested application with documented test results and resolved release-blocking issues.
-
-**Acceptance gate:** The end-to-end user journey is reliable, numerical outputs remain consistent with the interpreter, and known limitations are visible to users. Phase 14 is not yet complete; passing the current automated suite does not replace the remaining map, interaction and end-to-end checks.
+**Acceptance gate:** Met on 17 December 2026. The end-to-end user journey was demonstrated at two different locations, numerical outputs passed reconstruction verification, known limitations were visible, and the final regression and quality checks passed.
 
 ### Phase 15 — Deployment and Reproducible Delivery
 
@@ -1794,7 +1791,7 @@ These enhancements should be considered as separately scoped research work. They
 
 **Scientific guardrail for every future phase:** The current MCDA output remains a relative susceptibility index, not a calibrated flood probability, real-time forecast, or complete measure of flood risk. Population remains an exposure-related factor, not a physical flood-generating mechanism. The negative or inconclusive findings from the existing UNOSAT comparison must remain visible and must not be tuned away to make the application appear more predictive.
 
-**Roadmap status (16 December 2026):** Phases 1–13 are complete. Phase 14 is in progress, with Sessions 1–4 completed. The full regression suite reports 185 passed and 15 subtests passed, with zero failures. Phases 15–16 are planned and have not started. We will continue sequentially and update each phase only when its acceptance evidence supports a status change.
+**Roadmap status (17 December 2026):** Phases 1–14 are complete. Phase 14 was formally accepted and closed after two successful real browser assessments, score-verification checks, a final regression of 185 passed and 15 subtests passed, and successful compilation and whitespace validation. Phases 15–16 are planned and have not started.
 ## Additional Research Directions
 
 - Obtaining independent reference observations for additional flood events.
@@ -1917,9 +1914,9 @@ Phase 11  Production Raster Integration      COMPLETED - SESSIONS 1-7 ACCEPTED
           and End-to-End Validation
 
 CURRENT STATUS:
-Phases 1–13 are complete.
-Phase 14 — End-to-End Testing, Quality and Usability — IN PROGRESS (Sessions 1–4 complete).
-The Phase 14 regression suite currently reports 185 passed and 15 subtests passed, with zero failures.
+Phases 1–14 are complete.
+Phase 14 — End-to-End Testing, Quality and Usability — COMPLETED and formally closed on 17 December 2026.
+The final Phase 14 regression suite reports 185 passed and 15 subtests passed, with zero failures.
 The local application displays the production susceptibility map, supports map/manual location selection, validates locations against the original production data, invokes the existing interpreter, displays verified assessment results, and supports clear, reassessment, and retry interactions. Phase 13 integration testing and closeout are documented in Docs/phase13_session8_integration_testing_and_phase_closeout.md.
 Phase 11 acceptance is documented in Docs/phase11_production_raster_integration.md.
 Phase 12 Session 5 inventory is documented in Docs/phase12_data_and_interpreter_inventory.md.
@@ -1938,7 +1935,7 @@ PHASE 13 ACCEPTANCE:
 Sessions 1–8 completed. The local Streamlit/Folium application was integrated with spatial validation and the existing interpreter. Phase 13 closeout was accepted on 14 December 2026.
 
 PHASE 14 CURRENT PROGRESS:
-Sessions 1–4 completed. Assessment-service, results-view, Streamlit application interaction, map-view, and spatial-resource initialization tests added. The 20 focused Session 4 tests passed; the full regression suite reports 185 passed and 15 subtests passed, with zero failures. Python compilation and Git whitespace checks passed. Manual browser checks from Session 3 confirmed map display, assessment/clear behaviour, preservation of the selected location, and clearing of stale results when a new location is selected. Remaining work includes broader end-to-end validation, performance and usability review, and final regression checks.
+Sessions 1–5 completed and Phase 14 formally closed on 17 December 2026. Automated coverage includes assessment-service, results-view, Streamlit interaction, map-view and spatial-resource initialization tests. Two real browser assessments at different locations completed successfully; both passed score reconstruction verification, and selecting a new location cleared the previous result. The user confirmed that factor contributions, interpretation and scientific limitations were visible. Final regression: 185 passed, 15 subtests passed, zero failures. Python compilation and Git whitespace checks passed. No production analytical inputs, AHP weights or interpreter calculations were changed during the validation.
 ```
 
 **Scientific qualification:** The current MCDA scores are relative susceptibility indices, not calibrated flood probabilities. The evaluated UNOSAT comparison did not demonstrate the expected positive relationship between higher susceptibility scores and observed flooding. The temporal mismatch between the 2021 model inputs and the May 2024 reference data is also an important limitation. These findings remain part of the project's documented evidence and guide future development.
