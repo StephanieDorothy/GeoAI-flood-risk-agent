@@ -1,3 +1,4 @@
+
 # ==================================================
 # GeoAI Flood Risk Agent
 # Git Ignore Rules
@@ -28,11 +29,38 @@ __pycache__/
 
 # -------------------------------
 # Project Data
-# Never tracked on GitHub
 # -------------------------------
+
+# Never track raw or processed source data
 data/raw/
 data/processed/
-data/analysis/
+
+# Ignore all analysis data by default
+data/analysis/*
+
+# Allow only the directories needed by the application
+!data/analysis/aligned/
+!data/analysis/mcda/
+!data/analysis/boundaries/
+
+# Aligned factor rasters required by the interpreter
+data/analysis/aligned/*
+!data/analysis/aligned/elevation_score.tif
+!data/analysis/aligned/slope_score.tif
+!data/analysis/aligned/distance_to_rivers_score.tif
+!data/analysis/aligned/landcover_score.tif
+!data/analysis/aligned/population_score.tif
+
+# Susceptibility outputs required by the application
+data/analysis/mcda/*
+!data/analysis/mcda/flood_susceptibility.tif
+!data/analysis/mcda/flood_susceptibility_classified.tif
+
+# Nairobi boundary required by the application
+data/analysis/boundaries/*
+!data/analysis/boundaries/Nairobi_boundary_32737.gpkg
+
+# Keep generated outputs excluded
 data/outputs/
 
 # -------------------------------
