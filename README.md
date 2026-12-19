@@ -203,6 +203,8 @@ Phase 12 — Application Requirements and UX Design — is complete (Sessions 1�
 - Phase 11 — Production Raster Integration, Reusable Workflow, End-to-End Validation, and Documentation
 - Phase 12 — Application Requirements, UX Design, Technical Architecture, and Production Data/Interpreter Inventory
 - Phase 13 — User-Facing Streamlit Decision-Support Application
+- Phase 14 — End-to-End Testing, Quality and Usability
+- Phase 15 — Deployment and Reproducible Delivery
 
 ### Phase 9 analytical activities completed
 
@@ -322,7 +324,7 @@ Documentation, Demonstration and
 Professional Portfolio Finalization
 ```
 
-Phases 1–14 are complete. Phase 12 established the application requirements, approved UX and interaction behaviour, technical architecture, and production data/interpreter integration inventory. Phase 13 delivered the local Streamlit decision-support application with production susceptibility mapping, map/manual location selection, spatial validation, interpreter-backed assessments, score-verified results, and clear/reassess/retry interactions. Session 8 completed integration verification: source compilation passed, the automated suite reported 138 passed and 3 subtests passed, Git whitespace validation passed, the application launched successfully, and the user confirmed the end-to-end browser checks. The error/retry interaction had already been verified during Session 7. Phase 13 is accepted and closed; its record is documented in [Phase 13 Session 8 — Integration Testing and Phase Closeout](Docs/phase13_session8_integration_testing_and_phase_closeout.md).
+Phases 1–15 are complete. Phase 12 established the application requirements, approved UX and interaction behaviour, technical architecture, and production data/interpreter integration inventory. Phase 13 delivered the local Streamlit decision-support application with production susceptibility mapping, map/manual location selection, spatial validation, interpreter-backed assessments, score-verified results, and clear/reassess/retry interactions. Session 8 completed integration verification: source compilation passed, the automated suite reported 138 passed and 3 subtests passed, Git whitespace validation passed, the application launched successfully, and the user confirmed the end-to-end browser checks. The error/retry interaction had already been verified during Session 7. Phase 13 is accepted and closed; its record is documented in [Phase 13 Session 8 — Integration Testing and Phase Closeout](Docs/phase13_session8_integration_testing_and_phase_closeout.md).
 
 Phase 14 — End-to-End Testing, Quality and Usability — was completed and formally closed on 17 December 2026. Sessions 1–4 established the coverage strategy and added automated tests for the assessment service, results presentation, Streamlit interactions, map rendering and spatial-resource initialization. Session 5 completed two real browser assessments at different valid Nairobi locations. Both passed numerical score reconstruction verification; selecting the second location cleared the previous result. The user confirmed that factor contributions, interpretation and scientific limitations were visible. The final regression suite reported **185 passed and 15 subtests passed, with zero failures**. Python compilation and Git whitespace validation passed. The complete evidence is recorded in the [Phase 14 Session 5 end-to-end validation and closeout report](Docs/phase14_session5_end_to_end_validation_and_phase_closeout.md).
 
