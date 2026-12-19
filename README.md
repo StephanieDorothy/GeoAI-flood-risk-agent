@@ -6,6 +6,8 @@ The project integrates **GIS, remote sensing, terrain analysis, hydrological pro
 
 The project deliberately distinguishes between building a technically reproducible model and demonstrating that the model accurately represents real-world flood occurrence.
 
+**Live application:** [Open the GeoAI Flood Risk Decision Agent](https://geoai-flood-risk-agent-dpoubkqxcbojvllwmzm7wc.streamlit.app/). The deployed Streamlit application supports Nairobi County susceptibility-map exploration, manual WGS84 coordinate entry, map-click location selection, spatial validation, and interpreter-backed location assessments with numerical score verification. Its output is a relative MCDA susceptibility index, not a calibrated flood probability or operational forecast.
+
 ---
 
 ## Table of Contents
@@ -178,7 +180,7 @@ A projected coordinate system supports distance calculations, raster processing,
 
 # Project Status
 
-## Current project status: Phases 1–14 completed; Phase 15 planned
+## Current project status: Phases 1–15 completed; Phase 16 underway
 
 Phases 1–8 established the core geospatial processing and AHP-weighted MCDA modelling workflow. Phase 9 completed the spatial diagnostics, sensitivity and robustness analysis, uncertainty assessment, UNOSAT external comparison, statistical evaluation, scientific interpretation, and documentation. Phase 10 completed the deterministic interpretation layer, component and integration testing, and technical documentation.
 
@@ -238,8 +240,8 @@ Phase 12 — Application Requirements and UX Design — is complete (Sessions 1�
 | 12 | Application requirements, UX design, technical architecture, and production data/interpreter inventory | Completed — Sessions 1-5 accepted |
 | 13 | User-facing Streamlit decision-support application | Completed — Sessions 1-8 accepted |
 | 14 | End-to-end testing, quality and usability | Completed — Sessions 1–5 accepted; closed 17 December 2026 |
-| 15 | Deployment and reproducible delivery | Planned — not started |
-| 16 | Documentation, demonstration and portfolio finalization | Planned — not started |
+| 15 | Deployment and reproducible delivery | Completed — public Streamlit deployment and live workflow verification, 19 December 2026 |
+| 16 | Documentation, demonstration and portfolio finalization | In progress |
 
 **Important:** The current model is a relative susceptibility framework. The UNOSAT comparison did not demonstrate the expected positive relationship between higher susceptibility scores and observed flooding in the evaluated May 2024 reference sample. The model is not presented as a calibrated or validated, generalizable flood-prediction system.
 
@@ -311,18 +313,22 @@ PHASE 14 (COMPLETED — 17 DECEMBER 2026)
 End-to-End Testing, Quality and Usability
         |
         v
-PHASE 15 (PLANNED — NOT STARTED)
+PHASE 15 (COMPLETED — 19 DECEMBER 2026)
 Deployment and Reproducible Delivery
         |
         v
-PHASE 16 (PLANNED — NOT STARTED)
+PHASE 16 (IN PROGRESS)
 Documentation, Demonstration and
 Professional Portfolio Finalization
 ```
 
 Phases 1–14 are complete. Phase 12 established the application requirements, approved UX and interaction behaviour, technical architecture, and production data/interpreter integration inventory. Phase 13 delivered the local Streamlit decision-support application with production susceptibility mapping, map/manual location selection, spatial validation, interpreter-backed assessments, score-verified results, and clear/reassess/retry interactions. Session 8 completed integration verification: source compilation passed, the automated suite reported 138 passed and 3 subtests passed, Git whitespace validation passed, the application launched successfully, and the user confirmed the end-to-end browser checks. The error/retry interaction had already been verified during Session 7. Phase 13 is accepted and closed; its record is documented in [Phase 13 Session 8 — Integration Testing and Phase Closeout](Docs/phase13_session8_integration_testing_and_phase_closeout.md).
 
-Phase 14 — End-to-End Testing, Quality and Usability — was completed and formally closed on 17 December 2026. Sessions 1–4 established the coverage strategy and added automated tests for the assessment service, results presentation, Streamlit interactions, map rendering and spatial-resource initialization. Session 5 completed two real browser assessments at different valid Nairobi locations. Both passed numerical score reconstruction verification; selecting the second location cleared the previous result. The user confirmed that factor contributions, interpretation and scientific limitations were visible. The final regression suite reported **185 passed and 15 subtests passed, with zero failures**. Python compilation and Git whitespace validation passed. The complete evidence is recorded in the [Phase 14 Session 5 end-to-end validation and closeout report](Docs/phase14_session5_end_to_end_validation_and_phase_closeout.md). Phase 15 — Deployment and Reproducible Delivery — is the next planned phase; Phases 15–16 have not started.
+Phase 14 — End-to-End Testing, Quality and Usability — was completed and formally closed on 17 December 2026. Sessions 1–4 established the coverage strategy and added automated tests for the assessment service, results presentation, Streamlit interactions, map rendering and spatial-resource initialization. Session 5 completed two real browser assessments at different valid Nairobi locations. Both passed numerical score reconstruction verification; selecting the second location cleared the previous result. The user confirmed that factor contributions, interpretation and scientific limitations were visible. The final regression suite reported **185 passed and 15 subtests passed, with zero failures**. Python compilation and Git whitespace validation passed. The complete evidence is recorded in the [Phase 14 Session 5 end-to-end validation and closeout report](Docs/phase14_session5_end_to_end_validation_and_phase_closeout.md).
+
+Phase 15 — Deployment and Reproducible Delivery — was completed on 19 December 2026. The application was deployed publicly on Streamlit Community Cloud using Python 3.12 and the pinned project requirements. The deployed interface passed the five initial presentation checks. Both manual WGS84 coordinate entry and map-click selection completed live location assessments. For both locations, the stored production susceptibility score and independently reconstructed weighted score agreed with a reported absolute difference of 0.0000000000, within the configured 1.00e-05 tolerance. The live deployment and verification evidence are recorded in [Phase 15 — Deployment and Live Application Verification](Docs/phase15_deployment_and_live_application_verification.md).
+
+Phase 16 — Documentation, Demonstration and Professional Portfolio Finalization — is now in progress.
 
 ---
 
